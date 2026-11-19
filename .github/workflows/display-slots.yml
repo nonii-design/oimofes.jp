@@ -49,8 +49,8 @@ jobs:
       - name: Commit and push
         id: commit
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "nonii-design"
+          git config user.email "270126164+nonii-design@users.noreply.github.com"
           # 会場の切替日はヘッダーの部品 (partials/) に書くので、そちらも含める
           git add -A site partials
           if git diff --cached --quiet; then
