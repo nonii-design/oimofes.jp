@@ -1,0 +1,68 @@
+name: Sync HP sponsors
+
+# イベント管理ポータル (event-nonii-portal) の「HPのスポンサー欄」を取り込み、
+# トップページの「スポンサー企業」のロゴを更新します。
+#
+# 実行のきっかけは 3 つ:
+#   1. schedule    毎日 日本時間 0:20 (出店者一覧の取り込み 0:10 と重ならないように 10 分ずらす)
+#   2. repository_dispatch  ポータルで「保存してHPに反映」を押したときに、ポータルから叩いてもらう
+#   3. workflow_dispatch    手で実行する
+#
+# 合言葉は出店者一覧と同じ Secrets の HP_EXHIBITORS_TOKEN を使います。
+on:
+  schedule:
+    # cron は UTC。15:20 UTC = 翌 0:20 JST
+    - cron: '20 15 * * *'
+  repository_dispatch:
+    types: [hp-sponsors]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  # 出店者一覧と同じ index.html を書き換えるので、同時に push しないよう同じグループで順番に動かす
+  group: hp-exhibitors
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Fetch sponsors
+        env:
+          HP_EXHIBITORS_TOKEN: ${{ secrets.HP_EXHIBITORS_TOKEN }}
+          OIMO_EVENT_SLUG: ${{ vars.OIMO_EVENT_SLUG }}
+        run: node scripts/fetch-hp-sponsors.mjs
+
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name "nonii-design"
+          git config user.email "270126164+nonii-design@users.noreply.github.com"
+          git add -A site
+          if git diff --cached --quiet; then
+            echo "スポンサー欄に変更はありませんでした。"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore: スポンサー欄をポータルから更新 ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN による push は他のワークフローを起動しないため、公開を明示的に実行する
+      - name: Deploy to GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref "${{ github.ref_name }}"
