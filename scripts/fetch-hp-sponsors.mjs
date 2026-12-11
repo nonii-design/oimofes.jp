@@ -9,7 +9,8 @@
 //   1. GET /api/public/hp-sponsors?event=<slug> で、ポータルで「HPに載せる」にしたロゴを取得
 //   2. ロゴ画像を site/wp-content/uploads/portal/<slug>/sponsors/ に保存 (使わなくなった画像は消す)
 //   3. site/index.html の <!-- SPONSORS:START --> 〜 <!-- SPONSORS:END --> の中を作り直す
-//      段 (協賛プラン) ごとに 1 行。ロゴの枠の大きさは段ごとに 大・中・小 (custom.css の .oimo-sponsor-logos--L など)
+//      段 (協賛プラン) ごとに 1 行。ロゴの枠の大きさは段ごとにポータルで決めた横幅 (高さはその半分)。
+//      行の style に --oimo-sponsor-w / --oimo-sponsor-h として書き、custom.css の .oimo-sponsor-logos が使う
 //
 // 載せるロゴが 0 社のときは何もしない (いまの HTML がそのまま残る)。
 // トークンが無い場合も何もせず正常終了する。
@@ -22,7 +23,8 @@
 //
 // 対応する API: GET /api/public/hp-sponsors?event=<slug>
 //   → { event, generatedAt, showTierNames,
-//       tiers: [{ key, name, size: "L"|"M"|"S", width, height, sponsors: [{ name, url, logoUrl }] }] }
+//       tiers: [{ key, name, width, height, sponsors: [{ name, url, logoUrl }] }] }
+//   width・height はロゴの枠 (px、パソコン)。スマホは CSS で 0.62 倍にする
 // =============================================================================
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -37,7 +39,14 @@ const IMAGE_DIR_REL = `wp-content/uploads/portal/${EVENT_SLUG}/sponsors`;
 const IMAGE_DIR = path.join(OUT_DIR, IMAGE_DIR_REL);
 const START = '<!-- SPONSORS:START';
 const END = '<!-- SPONSORS:END -->';
-const SIZES = new Set(['L', 'M', 'S']);
+// 枠の大きさの範囲 (ポータルの src/lib/hp-sponsor-display.ts と同じ)。以前の形式 (size: L/M/S) も読む
+const LEGACY_WIDTH = { L: 240, M: 170, S: 120 };
+function boxOf(tier) {
+  const raw = Number(tier.width) || LEGACY_WIDTH[tier.size] || 120;
+  const w = Math.min(320, Math.max(80, Math.round(raw)));
+  const h = Math.min(160, Math.max(40, Math.round(Number(tier.height) || w / 2)));
+  return { w, h };
+}
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif)$/i;
 
 const esc = (v) =>
@@ -69,11 +78,11 @@ function render(data, files) {
     '    <div class="oimo-sponsors" data-reveal>',
   ];
   for (const tier of data.tiers) {
-    const size = SIZES.has(tier.size) ? tier.size : 'S';
+    const { w, h } = boxOf(tier);
     if (data.showTierNames && tier.name) lines.push(`      <p class="oimo-sponsors__tier">${esc(tier.name)}</p>`);
-    lines.push(`      <div class="oimo-sponsor-logos oimo-sponsor-logos--${size}">`);
+    lines.push(`      <div class="oimo-sponsor-logos" style="--oimo-sponsor-w: ${w}px; --oimo-sponsor-h: ${h}px">`);
     for (const s of tier.sponsors) {
-      const img = `<img src="./${IMAGE_DIR_REL}/${esc(files.get(s.logoUrl))}" alt="${esc(s.name)}" loading="lazy" decoding="async" width="${Number(tier.width) || 240}" height="${Number(tier.height) || 120}">`;
+      const img = `<img src="./${IMAGE_DIR_REL}/${esc(files.get(s.logoUrl))}" alt="${esc(s.name)}" loading="lazy" decoding="async" width="${w}" height="${h}">`;
       const href = safeUrl(s.url);
       lines.push(
         href

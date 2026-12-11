@@ -1936,8 +1936,9 @@ a.oimo-shop__link:hover img { transform: scale(1.03); }
 }
 
 /* 協賛企業のロゴ (ポータルの「HPのスポンサー欄」から scripts/fetch-hp-sponsors.mjs が書き出す)。
-   段 (協賛プラン) ごとに 1 行。枠の大きさはポータルのプレビューと同じ (大 240×120 / 中 170×85 / 小 120×60、
-   スマホは 0.62 倍)。変えるときはポータルの src/lib/hp-sponsor-display.ts もそろえる */
+   段 (協賛プラン) ごとに 1 行。枠の大きさは段ごとにポータルで決めた横幅・高さで、行の style に
+   --oimo-sponsor-w / --oimo-sponsor-h として書き出される。スマホは 0.62 倍
+   (ポータルの src/lib/hp-sponsor-display.ts の HP_SPONSOR_PHONE_SCALE と同じ) */
 .oimo-sponsors {
   display: flex;
   flex-direction: column;
@@ -1963,8 +1964,6 @@ a.oimo-shop__link:hover img { transform: scale(1.03); }
   gap: 14px;
 }
 
-.oimo-sponsor-logos--L { --oimo-sponsor-w: 240px; --oimo-sponsor-h: 120px; }
-.oimo-sponsor-logos--M { --oimo-sponsor-w: 170px; --oimo-sponsor-h: 85px; }
 
 .oimo-sponsor-logos__item {
   display: flex;
@@ -1988,9 +1987,10 @@ a.oimo-sponsor-logos__item:hover { transform: translateY(-3px); }
 
 @media (max-width: 575px) {
   .oimo-sponsor-logos { gap: 8px; }
-  .oimo-sponsor-logos--L { --oimo-sponsor-w: 149px; --oimo-sponsor-h: 74px; }
-  .oimo-sponsor-logos--M { --oimo-sponsor-w: 105px; --oimo-sponsor-h: 53px; }
-  .oimo-sponsor-logos--S { --oimo-sponsor-w: 74px; --oimo-sponsor-h: 37px; }
+  .oimo-sponsor-logos__item {
+    width: calc(var(--oimo-sponsor-w) * 0.62);
+    height: calc(var(--oimo-sponsor-h) * 0.62);
+  }
 }
 
 /* 後援 (自治体など)。市章と名前を横に並べる */

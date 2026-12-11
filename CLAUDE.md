@@ -218,4 +218,4 @@ README.md の「ステップ 1」の手順で複製を実行するようユー�
 
 ## スポンサー欄（ポータル連携）
 
-- **`<!-- SPONSORS:START -->`〜`<!-- SPONSORS:END -->`（トップの「スポンサー企業」）の中は手で編集しない。** ポータルの「HPのスポンサー欄」で選んだロゴを `scripts/fetch-hp-sponsors.mjs`（`.github/workflows/hp-sponsors.yml`、毎日 0:20 と保存時）が書き出す。ポータルで載せるロゴが 0 社のあいだは、中身（手作業のロゴ）をそのまま残す。ロゴの大きさは `custom.css` の `.oimo-sponsor-logos--L/M/S` で、ポータルの `src/lib/hp-sponsor-display.ts` と同じ寸法にしてある。
+- **`<!-- SPONSORS:START -->`〜`<!-- SPONSORS:END -->`（トップの「スポンサー企業」）の中は手で編集しない。** ポータルの「HPのスポンサー欄」で選んだロゴを `scripts/fetch-hp-sponsors.mjs`（`.github/workflows/hp-sponsors.yml`、毎日 0:20 と保存時）が書き出す。ポータルで載せるロゴが 0 社のあいだは、中身（手作業のロゴ）をそのまま残す。ロゴの枠の大きさは段ごとにポータルで決め、行の style（`--oimo-sponsor-w` / `--oimo-sponsor-h`）で渡る。スマホの縮み具合 0.62 倍はポータルの `src/lib/hp-sponsor-display.ts` とそろえてある。
