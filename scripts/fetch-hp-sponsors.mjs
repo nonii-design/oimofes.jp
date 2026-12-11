@@ -23,7 +23,7 @@
 //
 // 対応する API: GET /api/public/hp-sponsors?event=<slug>
 //   → { event, generatedAt, showTierNames,
-//       tiers: [{ key, name, width, height, sponsors: [{ name, url, logoUrl }] }] }
+//       tiers: [{ key, name, gap, width, height, sponsors: [{ name, url, logoUrl }] }] }
 //   width・height はロゴの枠 (px、パソコン)。スマホは CSS で 0.62 倍にする
 // =============================================================================
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
@@ -45,7 +45,9 @@ function boxOf(tier) {
   const raw = Number(tier.width) || LEGACY_WIDTH[tier.size] || 120;
   const w = Math.min(320, Math.max(80, Math.round(raw)));
   const h = Math.min(160, Math.max(40, Math.round(Number(tier.height) || w / 2)));
-  return { w, h };
+  // ロゴ同士の余白 (0〜80px)。無ければ 32px
+  const g = Number.isFinite(Number(tier.gap)) && tier.gap !== null && tier.gap !== '' ? Math.min(80, Math.max(0, Math.round(Number(tier.gap)))) : 32;
+  return { w, h, g };
 }
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif)$/i;
 
@@ -78,9 +80,9 @@ function render(data, files) {
     '    <div class="oimo-sponsors" data-reveal>',
   ];
   for (const tier of data.tiers) {
-    const { w, h } = boxOf(tier);
+    const { w, h, g } = boxOf(tier);
     if (data.showTierNames && tier.name) lines.push(`      <p class="oimo-sponsors__tier">${esc(tier.name)}</p>`);
-    lines.push(`      <div class="oimo-sponsor-logos" style="--oimo-sponsor-w: ${w}px; --oimo-sponsor-h: ${h}px">`);
+    lines.push(`      <div class="oimo-sponsor-logos" style="--oimo-sponsor-w: ${w}px; --oimo-sponsor-h: ${h}px; --oimo-sponsor-gap: ${g}px">`);
     for (const s of tier.sponsors) {
       const img = `<img src="./${IMAGE_DIR_REL}/${esc(files.get(s.logoUrl))}" alt="${esc(s.name)}" loading="lazy" decoding="async" width="${w}" height="${h}">`;
       const href = safeUrl(s.url);

@@ -1958,10 +1958,11 @@ a.oimo-shop__link:hover img { transform: scale(1.03); }
 .oimo-sponsor-logos {
   --oimo-sponsor-w: 120px;
   --oimo-sponsor-h: 60px;
+  --oimo-sponsor-gap: 32px; /* ロゴ同士の余白。段ごとにポータルで決めた値が行の style で渡る */
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: var(--oimo-sponsor-gap);
 }
 
 
@@ -1986,7 +1987,7 @@ a.oimo-sponsor-logos__item:hover { transform: translateY(-3px); }
 }
 
 @media (max-width: 575px) {
-  .oimo-sponsor-logos { gap: 8px; }
+  .oimo-sponsor-logos { gap: calc(var(--oimo-sponsor-gap) * 0.62); }
   .oimo-sponsor-logos__item {
     width: calc(var(--oimo-sponsor-w) * 0.62);
     height: calc(var(--oimo-sponsor-h) * 0.62);
