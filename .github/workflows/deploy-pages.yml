@@ -30,6 +30,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      # サイトマップをページの今の中身から作り直す (ページを足しても手で直さなくてよい)
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node scripts/build-sitemap.mjs
       # Pages 系の 3 つは最新版でも Node 20 のままで、実行時に廃止予定の警告が出る。
       # GitHub が Node 24 対応版を出したら上げること (2026-09 時点で未提供)。
       - uses: actions/configure-pages@v5

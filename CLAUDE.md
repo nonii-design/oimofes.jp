@@ -14,6 +14,9 @@
 - `scripts/` — 複製・後処理・生成スクリプト。上の 2 つと `build-fonts.py` / `fetch-instagram.mjs` /
   `fix-jsonld-urls.mjs` (構造化データの URL を直す) /
   `cap-mobile-headings.mjs` (スマホでの見出しの上限) 以外は通常触らない。
+- `site/sitemap.xml` — 検索エンジン向けのページ一覧。**手で編集しない。** 公開のたびに
+  `scripts/build-sitemap.mjs` が各ページの canonical から作り直す (投稿者・カテゴリー・タグ・日付別の一覧ページは載せない)。
+  `site/robots.txt` はサイトマップの場所を伝えるだけ。
 - `.github/workflows/` — 複製 (mirror.yml) と公開 (deploy-pages.yml) のワークフロー。
 
 ## 編集ルール
