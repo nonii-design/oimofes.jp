@@ -1964,6 +1964,11 @@ a.oimo-shop__link:hover img { transform: scale(1.03); }
   justify-content: center;
   gap: var(--oimo-sponsor-gap);
 }
+/* テーマの回り込み解除 (::before/::after) が並びの最後に入り、余白の分だけロゴが左に寄るのを防ぐ */
+.oimo-sponsors::before,
+.oimo-sponsors::after,
+.oimo-sponsor-logos::before,
+.oimo-sponsor-logos::after { content: none; }
 
 
 .oimo-sponsor-logos__item {
