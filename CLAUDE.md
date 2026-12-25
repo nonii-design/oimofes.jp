@@ -11,6 +11,10 @@
 - `data/shops.json` — 店舗一覧のデータ。**ここを直して `node scripts/build-shops.mjs`。**
   `portal` が付いたグループはイベント管理ポータルの「HP掲載 出店者」から
   `scripts/fetch-hp-exhibitors.mjs` が自動で置き換えるので直接編集しない (README「店舗一覧をイベント管理ポータルから自動更新する」)。
+- `site/information/<記事ID>/` と、お知らせ一覧の `NEWS:START` 〜 `NEWS:END` — **手で編集しない。**
+  nonii のお知らせ管理 (nonii.co.jp の `/admin/`) で「おいもフェス」を選んだ記事を、`scripts/build-news.mjs` が
+  1 時間ごとに取り込む (`.github/workflows/news.yml`)。直すのも消すのもお知らせ管理で行う。
+  すぐ出したいときは Actions の「Sync news」を手で実行する。試験は `node --test tests/*.test.mjs`。
 - `scripts/` — 複製・後処理・生成スクリプト。上の 2 つと `build-fonts.py` / `fetch-instagram.mjs` /
   `fix-jsonld-urls.mjs` (構造化データの URL を直す) /
   `cap-mobile-headings.mjs` (スマホでの見出しの上限) 以外は通常触らない。

@@ -1,0 +1,55 @@
+name: Sync news
+
+# nonii のお知らせ管理で「おいもフェス」を選んで公開した記事を取り込み、
+# お知らせの一覧と記事のページを更新します (scripts/build-news.mjs)。
+on:
+  schedule:
+    # 1 時間ごと。毎時 0 分は混み合って遅れやすいのでずらす
+    - cron: '40 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build news pages
+        run: node scripts/build-news.mjs
+
+      - name: Commit and push
+        id: commit
+        run: |
+          git config user.name "nonii-design"
+          git config user.email "270126164+nonii-design@users.noreply.github.com"
+          git add -A site/information data/news-pages.json
+          if git diff --cached --quiet; then
+            echo "お知らせに変更はありませんでした。"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore: お知らせを更新 ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # GITHUB_TOKEN による push は他のワークフローを起動しないため、公開を明示的に実行する
+      - name: Deploy to GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref "${{ github.ref_name }}"
