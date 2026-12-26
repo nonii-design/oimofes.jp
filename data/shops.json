@@ -14,33 +14,9 @@
           "link": "https://www.instagram.com/sazanka.oimo/"
         },
         {
-          "name": "芋屋　蜜の月　倉敷本店",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/3adec433-ec66-4b07-bc6b-816f55c05d8f-12k4hwu.jpg",
-          "area": "岡山",
-          "link": "https://www.instagram.com/imoya_mitsunotsuki/"
-        },
-        {
-          "name": "芋屋蜜三郎",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/bc995b2d-a1b4-4a80-aa64-3a3992e899c7-1f8tc34.jpg",
-          "area": "岡山",
-          "link": "https://www.instagram.com/imoya_mitsusaburo/"
-        },
-        {
           "name": "神戸芋屋 志のもと",
           "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/16cb7583-49bf-481a-a79e-c26bfcba2a97-i5okb9.jpg",
           "area": "兵庫"
-        },
-        {
-          "name": "芋の巣",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/fcefc6f4-6e9f-47ac-b43f-54465efe4b26-ldvd2n.jpg",
-          "area": "大阪",
-          "link": "https://www.instagram.com/imo_no_su_namba/"
-        },
-        {
-          "name": "京都芋屋 芋と野菜",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/4cc34c11-6693-4c73-8b98-4f5fba07a473-bc5ps7.jpg",
-          "area": "京都",
-          "link": "https://www.instagram.com/imotoyasai_shijokawaramachi/"
         },
         {
           "name": "干し芋専門店ほしいもの百貨",
@@ -55,46 +31,10 @@
           "link": "https://www.instagram.com/mitsuimodokoro_enmusubi/"
         },
         {
-          "name": "THE IMOMITSU",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/5ef88258-137e-4ae8-92a1-4fdfac8c7502-gfxahu.jpg",
-          "area": "茨城",
-          "link": "https://www.instagram.com/imomitsu.2023/"
-        },
-        {
-          "name": "小江戸川越 芋福堂",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/0b51ee1f-1850-4514-9dd8-0524af59648d-yn82hj.png",
-          "area": "埼玉",
-          "link": "https://www.instagram.com/imofukudo/"
-        },
-        {
           "name": "壺焼き芋 なべちゃん",
           "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/e6a51cbc-0ca5-4447-bf57-1b1a5f1fcff4-1i9w6k0.jpg",
           "area": "埼玉",
           "link": "https://www.instagram.com/watanabenasien/"
-        },
-        {
-          "name": "焼き芋専門店 芋やす",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/ca73c581-280a-4a4d-ac4f-915091f7ab52-43twi7.jpg",
-          "area": "浅草",
-          "link": "https://www.instagram.com/imoyasu2005/"
-        },
-        {
-          "name": "おいもカフェ みなと屋",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/8add27c2-6705-4132-b451-dbc6f991562c-mkwbt.jpg",
-          "area": "神奈川",
-          "link": "https://www.instagram.com/oimocafe_3710/"
-        },
-        {
-          "name": "甲州芋徹",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/d44394dd-69cd-4695-8e68-3608b9e7f05e-zli38l.jpg",
-          "area": "山梨",
-          "link": "https://www.instagram.com/imo_tetsu/"
-        },
-        {
-          "name": "oimodo",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/fb382a88-ae54-4c40-875c-96236241320f-cl4ecv.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/oimodo_takajo/"
         },
         {
           "name": "oimo&coco.",
@@ -105,20 +45,14 @@
       ],
       "portal": {
         "event": "oimo-fes-fujicity-2026",
-        "syncedAt": "2026-10-05T21:59:49.065Z",
-        "count": 16
+        "syncedAt": "2026-12-26T17:04:03.705Z",
+        "count": 6
       }
     },
     {
       "id": "producers",
       "title": "生産者エリア",
       "shops": [
-        {
-          "name": "株式会社 エナジーファーム",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/fbdfe791-6c31-464e-b937-4ad2d3661db9-u4iiic.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/energy_farm_/"
-        },
         {
           "name": "ふもとも農園",
           "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/280f6fde-01ba-492c-8f1d-02d4b297c3ee-1r4gqoj.jpg",
@@ -128,8 +62,8 @@
       ],
       "portal": {
         "event": "oimo-fes-fujicity-2026",
-        "syncedAt": "2026-09-27T02:07:05.126Z",
-        "count": 2
+        "syncedAt": "2026-12-26T17:04:03.705Z",
+        "count": 1
       }
     },
     {
@@ -137,112 +71,28 @@
       "title": "全国グルメエリア",
       "shops": [
         {
-          "name": "B-FRITES",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/7ac61513-05cc-4ed9-adb2-1dda92980a59-um4pg1.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/b_frites214/"
-        },
-        {
-          "name": "GARCIA BREWING",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/8a8ffc1c-7f77-48de-ae95-dd19e3bc0564-h9elmz.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/garciabrewing.shizuoka/"
-        },
-        {
-          "name": "Spice6",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/8114ea67-b347-4616-9614-065aed7f1ccc-1evuih2.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/6spice6/"
-        },
-        {
-          "name": "TACOCAFE",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/41cd64ed-dcd1-49c1-acb6-ce12dc0b915c-ngx2lq.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/tacocafe1101/"
-        },
-        {
           "name": "WARABIYA",
           "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/cc391f9f-dffb-4025-b46b-ec336179b104-1svmo4a.jpg",
           "area": "静岡",
           "link": "https://www.instagram.com/warabiya_mishima/"
         },
         {
-          "name": "アオモリヤ",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/51ddbf78-20aa-4457-9a2b-7879aab6ce73-4ls04q.jpg",
-          "area": "青森",
-          "link": "https://www.instagram.com/ocean_151/"
-        },
-        {
-          "name": "おにぎり具利",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/9ffb5c9f-5506-47a5-b25b-1151a843ed62-18wjwgh.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/guri.shizuoka/"
-        },
-        {
-          "name": "とり途家",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/ebf6831b-54a2-4159-a674-d108f9409bfc-5kx2jt.jpg",
-          "area": "宮城",
-          "link": "https://www.instagram.com/yumechu_takasago/"
-        },
-        {
-          "name": "串や黒丸",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/720f4ca5-1a85-435c-9789-9c7d84d9ada1-13n8m3b.jpg",
-          "area": "愛知",
-          "link": "https://www.instagram.com/m.asumasu/"
-        },
-        {
-          "name": "保科精肉店",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/f0debf7d-4489-4308-8af3-ec8e6673a0a5-1sbfj5d.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/hoshina_seinikuten/"
-        },
-        {
           "name": "青空ブックカフェ Nosso Nosso",
           "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/0abfab38-1934-4789-a071-4e1d48682370-1nm06mq.jpg",
           "area": "静岡",
           "link": "https://www.instagram.com/nossonosso546/"
-        },
-        {
-          "name": "GOOD TIMING TEA",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/a8d26624-4f91-4eac-beac-c4e2a0870453-g09tp4.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/goodtimingtea_shizuoka/"
         }
       ],
       "portal": {
         "event": "oimo-fes-fujicity-2026",
-        "syncedAt": "2026-09-26T18:34:46.357Z",
-        "count": 12
+        "syncedAt": "2026-12-26T17:04:03.705Z",
+        "count": 2
       }
     },
     {
       "id": "experience",
       "title": "体験・あそび・物販エリア",
       "shops": [
-        {
-          "name": "Fluffycrown",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/cac81186-a04c-4069-b7b0-98c50ffc3f97-2lhoh4.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/fluffycrown_krk/"
-        },
-        {
-          "name": "HANDMADE JEWELRY聖",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/5192900e-517f-43e4-8ba1-47e16a65cc4b-fuk63c.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/hand_made_jewelry_kiyo/"
-        },
-        {
-          "name": "maruhana",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/2f51d0ca-5e67-42b3-8578-827b4222f683-1snwr7.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/maruhana.aoi/"
-        },
-        {
-          "name": "sail accessory",
-          "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/6d8646e4-976b-4e5e-aeac-5730160bd3c4-1ec78m1.jpg",
-          "area": "静岡",
-          "link": "https://www.instagram.com/sail.accessory/"
-        },
         {
           "name": "アメ富士",
           "image": "wp-content/uploads/portal/oimo-fes-fujicity-2026/54a2306c-01a4-4b69-ba74-909b9f5b574b-1cd30lg.jpg",
@@ -264,8 +114,8 @@
       ],
       "portal": {
         "event": "oimo-fes-fujicity-2026",
-        "syncedAt": "2026-09-27T02:07:05.126Z",
-        "count": 7
+        "syncedAt": "2026-12-26T17:04:03.705Z",
+        "count": 3
       }
     }
   ],
