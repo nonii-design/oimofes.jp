@@ -205,31 +205,41 @@ const imageDirAbs = path.join(OUT_DIR, IMAGE_DIR_REL);
 await mkdir(imageDirAbs, { recursive: true });
 const keepFiles = new Set();
 
+const existingImages = await readdir(imageDirAbs);
+
+// 保存済みの写真を探して使う。ポータルの元写真は後から消えることがあり、
+// 取得できないだけで公開中の店舗を一覧から落とさないため。
+function reuseImage(prefix) {
+  const file = existingImages.find((f) => f.startsWith(prefix));
+  if (!file) return null;
+  keepFiles.add(file);
+  return `${IMAGE_DIR_REL}/${file}`;
+}
+
 async function saveImage(v) {
   if (!v.imageUrl) return null;
+  // 写真を差し替えたときはポータル側で公開 URL (ファイル名) が変わるので、別名で保存される。
+  // 同じ URL の写真は使い回す (軽量化済みのものを毎回ダウンロードし直して差分を出さない)。
+  const base = `${v.applicationId}-${imageFingerprint(v.imageUrl)}`;
+  const saved = reuseImage(`${base}.`);
+  if (saved) return saved;
   let res;
+  let reason;
   try {
     res = await fetch(v.imageUrl);
+    if (!res.ok) reason = `HTTP ${res.status}`;
   } catch (e) {
-    console.error(`    !! ${v.shopName}: 画像を取得できませんでした (${e.message})`);
-    return null;
+    reason = e.message;
   }
-  if (!res.ok) {
-    console.error(`    !! ${v.shopName}: 画像を取得できませんでした (HTTP ${res.status})`);
-    return null;
+  if (reason) {
+    const previous = reuseImage(`${v.applicationId}-`);
+    console.error(`    !! ${v.shopName}: 画像を取得できませんでした (${reason})${previous ? '。前回の写真を使います' : ''}`);
+    return previous;
   }
-  const ext = extensionFor(v.imageUrl, res.headers.get('content-type'));
-  const file = `${v.applicationId}${ext}`;
+  const file = `${base}${extensionFor(v.imageUrl, res.headers.get('content-type'))}`;
+  await writeFile(path.join(imageDirAbs, file), Buffer.from(await res.arrayBuffer()));
   keepFiles.add(file);
-  // 既にある画像は使い回す (軽量化済みのものを毎回ダウンロードし直して差分を出さない)。
-  // 写真を差し替えたときはポータル側で公開 URL (ファイル名) が変わるので、別名で保存される。
-  const existing = await readdir(imageDirAbs).catch(() => []);
-  const wanted = `${v.applicationId}-${imageFingerprint(v.imageUrl)}${ext}`;
-  keepFiles.delete(file);
-  keepFiles.add(wanted);
-  if (existing.includes(wanted)) return `${IMAGE_DIR_REL}/${wanted}`;
-  await writeFile(path.join(imageDirAbs, wanted), Buffer.from(await res.arrayBuffer()));
-  return `${IMAGE_DIR_REL}/${wanted}`;
+  return `${IMAGE_DIR_REL}/${file}`;
 }
 
 // --- 4. data/shops.json を置き換え ------------------------------------------
