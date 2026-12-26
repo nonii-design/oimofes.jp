@@ -280,8 +280,9 @@ for (const [groupId, list] of byGroup) {
 }
 
 // 参照されなくなった画像を消す (公開を取り消した店舗の画像が残らないように)
-for (const f of await readdir(imageDirAbs)) {
-  if (!keepFiles.has(f)) await unlink(path.join(imageDirAbs, f));
+// 中の sponsors/ フォルダはスポンサー欄 (fetch-hp-sponsors.mjs) のものなので触らない
+for (const f of await readdir(imageDirAbs, { withFileTypes: true })) {
+  if (f.isFile() && !keepFiles.has(f.name)) await unlink(path.join(imageDirAbs, f.name));
 }
 
 if (replacedGroups.length === 0) {
