@@ -331,6 +331,7 @@ INSTAGRAM_TOKEN=xxxxx node scripts/fetch-instagram.mjs
   「HP掲載 出店者」のチェックボックスで出し入れします (API の `notices.updating`)。
 - 取り込みは 毎日 0:10 (JST) / ポータルからの通知 (`repository_dispatch: hp-exhibitors`) / Actions タブから手動 の 3 通り。
 - Secrets: `HP_EXHIBITORS_TOKEN` … ポータルの `HP_EXHIBITORS_PUBLIC_TOKEN` と同じ値。
+- 合言葉はポータル・おいもフェス・盆祭・クリスマスの 4 か所で同じ値。**1 か所だけ変えない** (残りの取り込みが 401 で止まる)。変えるときは `bash scripts/rotate-hp-token.sh` で 4 か所まとめて入れ直す。
 
 ## フォント
 
