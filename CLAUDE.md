@@ -161,7 +161,7 @@
    **共通の節のうち Instagram / おいもでホッ (`<div data-oimo-shared>`) は、会場ごとに置く位置を変える。**
    ページには 1 つだけ置き (INSTAGRAM の目印を増やさない)、`oimo-ui.js` の `edPlaceShared` が
    いま出ている会場の `<div data-oimo-shared-slot>` の後ろへ動かす。
-   FUJICITY は体験エリア (`#experience`) の直後、SHIZUOKA はヒーローの直後。
+   FUJICITY は体験エリア (`#experience`) の直後、SHIZUOKA は出店者募集 (`#recruit-shizuoka`) の直後。
    置く位置を変えたいときは、その会場の中で `data-oimo-shared-slot` を動かすだけ。
    メニューの「おいもでホッ」はこの並びに合わせて「過去開催の様子」と「アクセス」の間。
    お知らせ・過去開催の様子は元から別ページ。
@@ -177,7 +177,12 @@
    - **SHIZUOKA は 2026-10 に公開済み (下書き解除)。** 決まっている情報 (名称「おいもフェス SHIZUOKA 2027」・日程 2027-02-26〜28・
      グランシップ広場 (東静岡)) をヒーロー (`#hero-shizuoka`) に載せている。ロゴは FUJICITY と同じ組み方 (`.oimo-hero__title` の画像、元データは AI から書き出した透過 PNG `uploads/2026/10/おいもフェス_SHIZUOKA2027_ロゴ_trim.png`) で、日程・会場はロゴの下の `.oimo-hero__info`。
      2026-12 に開催時間 (各日 10:00〜17:00) と入場料 (前売り450円／当日500円・小学生以下無料) も載せた。
-     出店店舗・アクセスなどは決まり次第、`data-oimo-edition="shizuoka"` の中に節を足す。
+     **2026-12-28 にヒーローの下を拡充した。** `#info-shizuoka` (写真・紹介・数字) → `#about-shizuoka` (3 エリア) →
+     `#gallery-shizuoka` (過去の写真) → `#oimo-shizuoka` (前回の出店店舗) → `#recruit-shizuoka` (出店者募集。1/19 まで) →
+     共通の節 → `#access-shizuoka` → `#faq-shizuoka`。見た目は `custom.css` 末尾の「SHIZUOKA のトップページ (`sz-`)」、
+     写真は `uploads/2026/12/shizuoka_*`。「16店・45ブース」は 2026 年の会場マップの区画数、
+     アクセスと会場の FAQ は前回 (2026 年) の公式ページの記載がもと。
+     **`#oimo-shizuoka` は前回の店舗。2027 年の出店者が決まったら差し替える** (店舗一覧の自動取り込みは今は FUJICITY だけ)。
      **確定していない情報 (料金・時間・駅からの所要時間など) は書かない。**
    - **会場別の節の id は会場ごとに分ける** (`#oimo` / `#oimo-shizuoka`)。
      同じ id を 2 つ置かないため。メニューの `#…` リンクは、今出ている会場に
