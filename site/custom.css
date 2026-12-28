@@ -2165,6 +2165,21 @@ a.oimo-sponsor-logos__item:hover { transform: translateY(-3px); }
   overflow-wrap: anywhere;
 }
 
+/* 出店者募集の期間と募集要項 (SHIZUOKA。ボタンの下に小さく添える) */
+#colibri .oimo-hero__recruit {
+  margin: 14px auto 0;
+  color: var(--oimo-brown);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+#colibri .oimo-hero__recruit a {
+  color: var(--oimo-brown);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
 @media (max-width: 767px) {
   /* スマホはおいもの下に流れる。ロゴと離れすぎないよう詰める */
   .oimo-hero__info { margin-top: 24px; }
