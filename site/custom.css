@@ -2241,6 +2241,22 @@ a.oimo-sponsor-logos__item:hover { transform: translateY(-3px); }
       drop-shadow(0 10px 22px rgba(79, 34, 36, 0.25));
   }
 
+  /* おいもは視差でページよりゆっくり動くため、スクロールすると下の日程や文章に重なる。
+     transform の付いたおいもは後ろの文字より手前に描かれてしまうので、
+     文字とボタンを z-index で手前に出す (ロゴの z-index: 2 より上)。
+     おいもに重なったときも読めるよう、ロゴと同じ黄色のにじみを文字に付ける */
+  .oimo-hero__info,
+  .oimo-hero__actions,
+  .oimo-hero__recruit {
+    position: relative;
+    z-index: 3;
+  }
+
+  #colibri .oimo-hero__info p,
+  #colibri .oimo-hero__recruit {
+    text-shadow: 0 0 6px rgba(242, 190, 25, 0.95), 0 0 14px rgba(242, 190, 25, 0.9);
+  }
+
   /* ボタンはおいもの下。全幅ではなく文字の分だけの幅にして、中央にそろえる */
   .oimo-hero__actions {
     flex-direction: column;
