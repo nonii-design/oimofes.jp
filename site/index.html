@@ -926,21 +926,14 @@
   </p>
 
   <p class="oimo-form__row">
-    <label class="oimo-form__label" for="oimo-category">お問い合わせ内容</label>
-    <select class="oimo-form__input oimo-form__select" id="oimo-category" name="category">
+    <label class="oimo-form__label" for="oimo-category">お問い合わせ内容 <span class="oimo-form__req">*</span></label>
+    <select class="oimo-form__input oimo-form__select" id="oimo-category" name="category" required>
       <option value="">内容選択</option>
-      <option value="one">お客様</option>
-      <option value="two">出店者様</option>
-      <option value="press">プレス・取材関係者様</option>
-      <option value="sponsor">協賛企業様</option>
-      <option value="other">その他</option>
+      <option value="ご来場について">お客様</option>
+      <option value="出店について">出店者様</option>
+      <option value="取材・協賛について">取材関係者様・協賛企業様</option>
+      <option value="その他">その他</option>
     </select>
-  </p>
-
-  <p class="oimo-form__row">
-    <label class="oimo-form__label" for="oimo-file">ファイルをアップロード <span class="oimo-form__opt">任意</span></label>
-    <input class="oimo-form__file" type="file" id="oimo-file" name="file" />
-    <span class="oimo-form__hint">8MB まで</span>
   </p>
 
   <p class="oimo-form__row">
@@ -955,7 +948,7 @@
     <input type="text" id="oimo-website" name="website" tabindex="-1" autocomplete="off" />
   </p>
 
-  <p class="oimo-form__to">送信いただいた内容は <a href="mailto:event@nonii.co.jp">event@nonii.co.jp</a> に届きます。<br />ご入力のメールアドレス宛に返信いたします。</p>
+  <p class="oimo-form__to">送信いただいた内容は <a href="mailto:event@nonii.co.jp">event@nonii.co.jp</a> に届きます。<br />ご入力のメールアドレス宛に返信いたします。<br />写真や資料は、送信後に届く受付メールへの返信でお送りください。</p>
 
   <p class="oimo-form__note" id="oimo-status" role="status" aria-live="polite"></p>
 

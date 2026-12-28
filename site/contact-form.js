@@ -1,23 +1,19 @@
 /**
  * おいもフェス お問い合わせフォーム
  * ===========================================================================
- * 入力内容を Google Apps Script の受け口へ送り、event@nonii.co.jp に転送する。
- * 受け口のコードは scripts/contact-form.gs、設置手順は README.md を参照。
- *
- * 下の ENDPOINT を、Apps Script を「ウェブアプリ」として公開したときに
- * 発行される URL に差し替えると動きはじめる。
- * 未設定のあいだは、メールでのお問い合わせ先を案内する。
+ * 入力内容をイベント管理ポータルへ送る。届いた内容は event@nonii.co.jp に通知され、
+ * ポータルの「HP お問い合わせ」(/admin/hp-inquiries) から返信できる。
+ * 受け口の決まり (種類の文字・文字数・受け付けるドメイン) は、
+ * event-nonii-portal の src/lib/hp-contact.ts にある。
  * ===========================================================================
  */
 (function () {
   'use strict';
 
-  // Google Apps Script のウェブアプリ URL
-  // (差し替えるときは、Apps Script で再デプロイして得た URL に置き換える)
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyLqdUeZcVYGMdYvF6LocDyYa6xaG8Dv8nn-93_8CaBuXE4Yie-iamI9Pa5v4hyqA4fjw/exec';
-
+  var ENDPOINT = 'https://event-portal.nonii.co.jp/api/public/hp-contact';
+  var SITE_KEY = 'oimofes';
   var MAIL_TO = 'event@nonii.co.jp';
-  var MAX_FILE_BYTES = 8 * 1024 * 1024;
+  var FALLBACK = '送信できませんでした。お手数ですが ' + MAIL_TO + ' 宛にメールでお問い合わせください。';
 
   var form = document.getElementById('oimo-contact');
   if (!form) return;
@@ -26,7 +22,8 @@
   var submit = form.querySelector('.oimo-form__submit');
   var message = document.getElementById('oimo-message');
   var counter = document.getElementById('oimo-count');
-  var fileInput = document.getElementById('oimo-file');
+  // 開いてすぐの送信は、ポータルが機械とみなす。その判定に使う
+  var startedAt = Date.now();
 
   // 文字数の表示
   if (message && counter) {
@@ -41,91 +38,50 @@
     status.className = 'oimo-form__note' + (kind ? ' is-' + kind : '');
   }
 
-  function fileToBase64(file) {
-    return new Promise(function (resolve, reject) {
-      var reader = new FileReader();
-      reader.onload = function () {
-        // "data:<type>;base64,xxxx" の xxxx の部分だけを取り出す
-        var result = String(reader.result);
-        resolve(result.slice(result.indexOf(',') + 1));
-      };
-      reader.onerror = function () { reject(new Error('read failed')); };
-      reader.readAsDataURL(file);
-    });
+  function findError() {
+    var fields = form.elements;
+    if (!fields.name.value.trim()) return { field: fields.name, text: 'お名前をご入力ください。' };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.value.trim())) {
+      return { field: fields.email, text: 'メールアドレスの形式をご確認ください。' };
+    }
+    if (!fields.category.value) return { field: fields.category, text: 'お問い合わせ内容をお選びください。' };
+    if (!fields.message.value.trim()) return { field: fields.message, text: 'メッセージをご入力ください。' };
+    return null;
   }
 
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
 
-    var name = form.elements.name.value.trim();
-    var email = form.elements.email.value.trim();
-    var body = form.elements.message.value.trim();
-
-    if (!name || !email || !body) {
-      show('お名前・メールアドレス・メッセージをご入力ください。', 'error');
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      show('メールアドレスの形式をご確認ください。', 'error');
+    var error = findError();
+    if (error) {
+      show(error.text, 'error');
+      error.field.focus();
       return;
     }
 
-    var file = fileInput && fileInput.files && fileInput.files[0];
-    if (file && file.size > MAX_FILE_BYTES) {
-      show('ファイルは 8MB までです。大きい場合はメールでお送りください。', 'error');
-      return;
-    }
-
-    if (!ENDPOINT) {
-      show('現在フォームの準備中です。お手数ですが ' + MAIL_TO + ' 宛にメールでお問い合わせください。', 'error');
-      return;
-    }
+    var data = new FormData(form);
+    data.set('site', SITE_KEY);
+    data.set('elapsed', String(Date.now() - startedAt));
 
     submit.disabled = true;
     show('送信しています…', 'busy');
 
-    var payload = {
-      name: name,
-      email: email,
-      category: form.elements.category.value,
-      message: body,
-      website: form.elements.website.value,   // 空でなければ機械的な投稿
-      origin: window.location.origin,
-      pageUrl: window.location.href,
-    };
-
-    var prepare = file
-      ? fileToBase64(file).then(function (b64) {
-          payload.fileName = file.name;
-          payload.fileType = file.type;
-          payload.fileData = b64;
-        })
-      : Promise.resolve();
-
-    prepare
-      .then(function () {
-        // text/plain で送ると、ブラウザの事前確認 (プリフライト) が発生しない。
-        // Apps Script は事前確認に応答できないため、この形にしている。
-        return fetch(ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-        });
-      })
+    fetch(ENDPOINT, { method: 'POST', body: data, mode: 'cors', credentials: 'omit' })
       .then(function (res) { return res.json(); })
       .then(function (result) {
-        if (result && result.ok) {
-          form.reset();
-          if (counter) counter.textContent = '0';
-          show('送信しました。お問い合わせありがとうございます。折り返しご連絡いたします。', 'done');
-          // アクセス解析 (oimo-analytics.js) に送信完了を知らせる。内容は渡さない
-          document.dispatchEvent(new CustomEvent('oimo:contact-sent'));
-        } else {
-          show((result && result.error) || '送信できませんでした。' + MAIL_TO + ' 宛にメールでお問い合わせください。', 'error');
+        if (!result || !result.ok) {
+          show((result && result.error) || FALLBACK, 'error');
+          return;
         }
+        form.reset();
+        if (counter) counter.textContent = '0';
+        show('送信しました。ご入力のメールアドレスに受付のメールをお送りしています。', 'done');
+        // アクセス解析 (oimo-analytics.js) に送信完了を知らせる。内容は渡さない
+        document.dispatchEvent(new CustomEvent('oimo:contact-sent'));
       })
-      .catch(function () {
-        show('送信できませんでした。お手数ですが ' + MAIL_TO + ' 宛にメールでお問い合わせください。', 'error');
+      .catch(function (err) {
+        console.error('お問い合わせの送信に失敗しました', err);
+        show(FALLBACK, 'error');
       })
       .then(function () {
         submit.disabled = false;

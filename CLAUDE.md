@@ -44,8 +44,9 @@
    **独自ドメインを GitHub Pages に向けたあとは、複製元がこのサイト自身になるため実行してはいけない。**
    (自分の出力を取り込んで上書きすることになる)
 7. **お問い合わせフォームは自前の実装に置き換え済み。**
-   `site/contact-form.js` が Google Apps Script (`scripts/contact-form.gs`) へ送り、
-   event@nonii.co.jp にメールで届く。見た目は `custom.css` の「お問い合わせフォーム」。
+   `site/contact-form.js` がイベント管理ポータルの `POST /api/public/hp-contact` へ送り、
+   event@nonii.co.jp への通知と、ポータルの「HP お問い合わせ」に届く。`select` の value はポータルの
+   `HP_CONTACT_CATEGORIES` と同じ文字にする。見た目は `custom.css` の「お問い合わせフォーム」。
    WordPress 由来の他の動的機能 (検索、コメント) は静的サイトでは動かない。
 8. **`<!-- INSTAGRAM:START -->` 〜 `<!-- INSTAGRAM:END -->` の中は手で編集しない。**
    `scripts/fetch-instagram.mjs` が 6 時間おきに自動生成している (2 か所ある)。
