@@ -41,6 +41,14 @@ jobs:
           INSTAGRAM_TOKEN_PHOTO: ${{ secrets.INSTAGRAM_TOKEN_PHOTO }}
         run: node scripts/fetch-instagram.mjs
 
+      # Instagram の写真は最大 4096px (1 枚 1MB 超) で届く。トップでは 300px ほどで並べるので小さくする。
+      # 失敗しても投稿の更新は済んでいるので止めない (大きいまま公開される)
+      - name: Shrink the photos
+        run: |
+          python3 -m pip install --quiet --break-system-packages Pillow || python3 -m pip install --quiet Pillow
+          python3 scripts/optimize-images.py --dir site/wp-content/uploads/instagram --max-edge 900
+        continue-on-error: true
+
       # トークンの 60 日期限を自動で延長する。
       # 失敗しても投稿の更新自体は済んでいるので、ここでは止めない。
       # secrets は if: では使えない (ワークフロー全体が検証エラーになり、ジョブが 1 つも

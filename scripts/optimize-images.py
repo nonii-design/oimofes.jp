@@ -41,7 +41,7 @@ def human(n: int) -> str:
     return f"{n / 1024 / 1024:.1f}MB" if n >= 1024 * 1024 else f"{n // 1024}KB"
 
 
-def optimize(path: str, dry_run: bool) -> tuple[int, int, str]:
+def optimize(path: str, dry_run: bool, max_edge: int = MAX_EDGE) -> tuple[int, int, str]:
     """1 ファイルを処理し、(元のサイズ, 新しいサイズ, 説明) を返す。"""
     before = os.path.getsize(path)
     ext = os.path.splitext(path)[1].lower()
@@ -66,9 +66,9 @@ def optimize(path: str, dry_run: bool) -> tuple[int, int, str]:
             im = upright
             transposed = True
             note = "回転を補正"
-    if max(im.width, im.height) > MAX_EDGE:
+    if max(im.width, im.height) > max_edge:
         w, h = im.width, im.height
-        scale = MAX_EDGE / max(w, h)
+        scale = max_edge / max(w, h)
         im = im.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.LANCZOS)
         note = f"{w}x{h} → {im.width}x{im.height}"
 
@@ -102,6 +102,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="site", help="対象ディレクトリ (既定: site)")
     ap.add_argument("--dry-run", action="store_true", help="変更せず結果だけ表示する")
+    ap.add_argument("--max-edge", type=int, default=MAX_EDGE, help=f"長辺の上限 px (既定: {MAX_EDGE})。小さく並べる写真のフォルダーでは小さくする")
     args = ap.parse_args()
 
     targets = []
@@ -114,7 +115,7 @@ def main() -> int:
     total_before = total_after = 0
     changed = []
     for path in targets:
-        b, a, note = optimize(path, args.dry_run)
+        b, a, note = optimize(path, args.dry_run, args.max_edge)
         total_before += b
         total_after += a
         if a < b or note == "回転を補正":

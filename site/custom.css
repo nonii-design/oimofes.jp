@@ -1778,6 +1778,7 @@ html.oimo-viewer-open { overflow: hidden; }
   background: #fff;
   color: var(--oimo-ink);
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   transition: background-color 180ms var(--oimo-ease);
 }
@@ -2743,8 +2744,8 @@ a.oimo-sponsor-logos__item:hover { transform: translateY(-3px); }
 #colibri .sz-enjoy p { margin: 0; color: #fff; font-size: 15px; line-height: 1.7; }
 
 /* 横に流れる写真 (節の左右の余白をなくして、画面の端まで流す) */
-.oimo-section.sz-gallery, #oimo-shizuoka { padding-inline: 0; }
-.sz-gallery .oimo-section__inner, #oimo-shizuoka .oimo-section__inner { padding-inline: 24px; }
+.oimo-section.sz-gallery, .oimo-section.sz-lineup { padding-inline: 0; }
+.sz-gallery .oimo-section__inner, .sz-lineup .oimo-section__inner { padding-inline: 24px; }
 .sz-gallery .sz-strip { margin-top: 28px; }
 .sz-strip, .sz-shops { display: flex; gap: 16px; margin: 0; padding: 4px max(24px, calc((100vw - var(--oimo-container)) / 2)) 12px; overflow-x: auto; list-style: none; scroll-snap-type: x proximity; scrollbar-color: rgba(79,34,36,.35) transparent; }
 .sz-strip li { flex: none; width: min(480px, 78vw); scroll-snap-align: center; }
@@ -2806,4 +2807,33 @@ a.oimo-sponsor-logos__item:hover { transform: translateY(-3px); }
   .sz-recruit__inner { grid-template-columns: 1fr; gap: 40px; }
   .sz-access { grid-template-columns: 1fr; gap: 28px; }
   .sz-access__map { min-height: 300px; }
+}
+
+/* 紹介文の先頭。いつ・どこで・いくら・何があるかを 1 段落で言い切る */
+#colibri .sz-intro__text .sz-answer { font-size: 17px; font-weight: 700; color: var(--oimo-ink); }
+
+/* 前回の店舗カードの下の文字 (画像の中の文字は検索や読み上げで拾えないため) */
+.sz-shops span { display: block; margin-top: 10px; color: var(--oimo-brown); font-size: 14px; line-height: 1.5; }
+.sz-shops b { display: block; }
+
+/* 終わったイベントのページの先頭に出す案内 */
+#colibri .oimo-ended { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin: 0; padding: 14px 24px; background: var(--oimo-brown); color: #fff; font-size: 15px; line-height: 1.7; text-align: center; }
+#colibri .oimo-ended a { color: var(--oimo-yellow); font-weight: 700; text-underline-offset: 4px; }
+
+/* 過去の開催の概要 (店舗一覧・過去開催のページの先頭) */
+.oimo-record { max-width: 860px; margin: 40px auto 8px; padding: 0 24px; font-family: var(--oimo-font-gothic); }
+#colibri .oimo-record h2 { margin: 0 0 14px; font-size: clamp(22px, 2.4vw, 30px); text-align: center; }
+#colibri .oimo-record p { margin: 0 0 16px; color: var(--oimo-ink); font-size: 16px; line-height: 1.9; text-align: left; }
+/* 元のページ先頭にあった中身の無い黄色い帯。記録の下に浮いて見えるので消す */
+.oimo-record ~ .page-content #oimofes { display: none !important; }
+.oimo-record__scroll { overflow-x: auto; }
+.oimo-record table { width: 100%; border-collapse: collapse; }
+#colibri .oimo-record th, #colibri .oimo-record td { padding: 11px 12px; border: 0; border-bottom: 1px solid #e3dccb; background: none; color: var(--oimo-ink); font-size: 15px; line-height: 1.7; text-align: left; vertical-align: top; }
+#colibri .oimo-record th { font-weight: 700; white-space: nowrap; }
+#colibri .oimo-record a { color: var(--oimo-brown) !important; font-family: inherit !important; font-weight: 700 !important; text-decoration: underline !important; text-underline-offset: 4px; }
+#colibri .oimo-record .oimo-record__next { padding: 14px 18px; border-radius: var(--oimo-radius); background: var(--oimo-yellow); color: var(--oimo-brown); font-weight: 700; text-align: center; }
+@media (max-width: 575px) {
+  .oimo-record--list thead { display: none; }
+  .oimo-record--list tr { display: block; padding: 12px 0; border-bottom: 1px solid #e3dccb; }
+  #colibri .oimo-record--list th, #colibri .oimo-record--list td { display: block; padding: 1px 0; border: 0; white-space: normal; }
 }

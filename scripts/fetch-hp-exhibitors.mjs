@@ -33,6 +33,7 @@
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { eventPage } from './event-pages.mjs';
 
 const TOKEN = process.env.HP_EXHIBITORS_TOKEN || '';
 const PORTAL = (process.env.HP_PORTAL_URL || 'https://event-portal.nonii.co.jp').replace(/\/$/, '');
@@ -40,12 +41,13 @@ const EVENT_SLUG = process.env.OIMO_EVENT_SLUG || 'oimo-fes-fujicity-2026';
 const OUT_DIR = process.env.OUT_DIR || 'site';
 
 const DATA_PATH = 'data/shops.json';
-const INDEX = path.join(OUT_DIR, 'index.html');
+// 書き込み先はイベントごとのページ (scripts/event-pages.mjs)
+const INDEX = path.join(OUT_DIR, eventPage(EVENT_SLUG));
 // 画像の置き場所 (site/ からの相対パスで shops.json に書く)
 const IMAGE_DIR_REL = `wp-content/uploads/portal/${EVENT_SLUG}`;
 
 // ポータルの「出店エリア」と data/shops.json のグループ id の対応表。
-// 一覧のセクションを増やすときは、index.html に <!-- SHOPS:START <id> --> を置き、
+// 一覧のセクションを増やすときは、イベントのページに <!-- SHOPS:START <id> --> を置き、
 // data/shops.json にグループを足してから、ここに 1 行足す。
 const AREA_GROUPS = {
   全国おいもエリア: 'oimo',
@@ -315,11 +317,11 @@ for (const group of replacedGroups) {
 }
 await writeFile(INDEX, html);
 
-// --- 6. 画像を軽量化する (長辺 2000px・JPEG 品質 85。CLAUDE.md の運用ルール 9 と同じ) -----
+// --- 6. 画像を軽量化する (長辺 1200px・JPEG 品質 85。一覧では最大 440px で並べるので十分) -----
 // ポータルの写真は撮影データそのまま (数 MB) のことがあるため、公開前に必ず縮小する。
 // Pillow が無い環境では警告だけ出して続ける (画像は大きいまま公開される)。
 try {
-  execFileSync('python3', ['scripts/optimize-images.py', '--dir', imageDirAbs], { stdio: 'inherit' });
+  execFileSync('python3', ['scripts/optimize-images.py', '--dir', imageDirAbs, '--max-edge', '1200'], { stdio: 'inherit' });
 } catch (e) {
   console.warn(`!! 画像の軽量化をスキップしました (${e.message.split('\n')[0]})。python3 と Pillow を用意してください`);
 }

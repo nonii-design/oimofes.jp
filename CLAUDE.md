@@ -155,45 +155,23 @@
    `overflow-wrap: anywhere` を併せて当てている (`custom.css`)。
    変更したら、スマホ実測で「拡大 0 件」・パソコン実測で「変化 0 件」を確かめる。
 
-18. **トップページは会場 (FUJICITY / SHIZUOKA) をタブで切り替える。**
-   `<div data-oimo-edition="fujicity">` の入れ物に会場別の節をまとめ、その下に
-   **共通の節 (お問い合わせ)** を置いている。
-   **共通の節のうち Instagram / おいもでホッ (`<div data-oimo-shared>`) は、会場ごとに置く位置を変える。**
-   ページには 1 つだけ置き (INSTAGRAM の目印を増やさない)、`oimo-ui.js` の `edPlaceShared` が
-   いま出ている会場の `<div data-oimo-shared-slot>` の後ろへ動かす。
-   FUJICITY は体験エリア (`#experience`) の直後、SHIZUOKA は出店者募集 (`#recruit-shizuoka`) の直後。
-   置く位置を変えたいときは、その会場の中で `data-oimo-shared-slot` を動かすだけ。
-   メニューの「おいもでホッ」はこの並びに合わせて「過去開催の様子」と「アクセス」の間。
-   お知らせ・過去開催の様子は元から別ページ。
-   切り替えの操作は **ヘッダーの会場セレクタ** (`partials/header.html` の
-   `.oimo-header__venue`)。全ページのヘッダーに入っているが、**会場別の中身がある
-   ページでだけ出る** (無ければ hidden のまま)。切替日もここが原本。
-   - どちらを出すかは `oimo-ui.js` の「6. 会場の切り替え」が決める。
-     **`?v=fujicity` / `?v=shizuoka`** が最優先、無ければ
-     `data-oimo-switch="2026-10-26"` (日本時間) 以降かどうかで決まる。
-   - **`data-oimo-edition-draft` が付いた会場は下書き。** タブに出ず、URL でも選べない。
-     **中身が固まったらこの属性を外すだけで公開される** (タブも自動で出る)。
-   - 出せる会場が 1 つだけのときは、セレクタごと隠れる。
-   - **SHIZUOKA は 2026-10 に公開済み (下書き解除)。** 決まっている情報 (名称「おいもフェス SHIZUOKA 2027」・日程 2027-02-26〜28・
-     グランシップ広場 (東静岡)) をヒーロー (`#hero-shizuoka`) に載せている。ロゴは FUJICITY と同じ組み方 (`.oimo-hero__title` の画像、元データは AI から書き出した透過 PNG `uploads/2026/10/おいもフェス_SHIZUOKA2027_ロゴ_trim.png`) で、日程・会場はロゴの下の `.oimo-hero__info`。
-     2026-12 に開催時間 (各日 10:00〜17:00) と入場料 (前売り450円／当日500円・小学生以下無料) も載せた。
-     **2026-12-28 にヒーローの下を拡充した。** `#info-shizuoka` (写真・紹介・数字) → `#about-shizuoka` (3 エリア) →
-     `#gallery-shizuoka` (過去の写真) → `#oimo-shizuoka` (前回の出店店舗) → `#recruit-shizuoka` (出店者募集。1/19 まで) →
-     共通の節 → `#access-shizuoka` → `#faq-shizuoka`。見た目は `custom.css` 末尾の「SHIZUOKA のトップページ (`sz-`)」、
-     写真は `uploads/2026/12/shizuoka_*`。「16店・45ブース」は 2026 年の会場マップの区画数、
-     アクセスと会場の FAQ は前回 (2026 年) の公式ページの記載がもと。
-     **`#oimo-shizuoka` は前回の店舗。2027 年の出店者が決まったら差し替える** (店舗一覧の自動取り込みは今は FUJICITY だけ)。
-     **確定していない情報 (料金・時間・駅からの所要時間など) は書かない。**
-   - **会場別の節の id は会場ごとに分ける** (`#oimo` / `#oimo-shizuoka`)。
-     同じ id を 2 つ置かないため。メニューの `#…` リンクは、今出ている会場に
-     合わせて `edFixLinks` が付け替える (無ければ元のまま)。
-   - 変数名は `ed…` で始める (編集ルール 13 の名前の衝突に注意)。
-   **切替日はポータルのイベント日程から自動で決まる。** `scripts/fetch-display-slots.mjs` が
-   公開 API の `eventDates.endsAt` (FUJICITY の終了日) を受け取り、**その翌日** を
-   `partials/header.html` の `data-oimo-switch` に書いて `sync-partials.mjs` で全ページへ反映する
-   (`display-slots.yml` は `site` と `partials` をコミットする)。日程を変えたいときは
-   ポータルの「イベント編集」で終了日を直すだけ。ポータルが日程を返さないときは今の日付のまま。
-   (ポータル側の対応: nonii-design/event-nonii-portal#1)
+18. **会場 (イベント) ごとにページを分ける。** トップ `/` は次に開催するイベント (いまは SHIZUOKA 2027)、
+   終わったイベントは `site/fujicity-2026/` のような別ページに置く。
+   以前は 1 ページに 2 会場を入れて JavaScript で隠していたが、検索エンジンや AI は隠した側も読むため、
+   終わった FUJICITY の日程が先に拾われる状態だった。**1 ページ 1 イベントを崩さない。**
+   - 会場セレクタ (`partials/header.html` の `data-oimo-venues`) は、各ページへのリンクの一覧。
+     `<body data-oimo-venue="shizuoka">` のように書いたページでだけ出る (`oimo-ui.js` の「6.」)。
+   - 古いリンク (`/?v=fujicity`、`/#layout` など) は `site/index.html` の `<head>` の短いスクリプトが転送する。
+   - ポータルからの取り込み先は `scripts/event-pages.mjs` の表 (slug → ページ) で決まる。
+     今の slug は FUJICITY なので、トップは書き換わらない。SHIZUOKA 2027 (`oimo-fes-2027`) で使うときは、
+     トップに目印 (SHOPS / SPONSORS / SLOT) を置いてから、Variables の `OIMO_EVENT_SLUG` を変える。
+   - **トップの節の並び**: `#hero` → `#info` (写真・紹介・数字) → `#about` (3 エリア) → `#gallery` (過去の写真) →
+     `#oimo` (出店店舗。今は前回 2026 年の店) → `#recruit` (出店者募集。1/19 まで) → Instagram / おいもフォト →
+     `#access` → `#faq` → `#contact`。見た目は `custom.css` 末尾の `sz-`。写真は `uploads/2026/12/shizuoka_*`。
+     「16店・45ブース」は 2026 年の会場マップの区画数、アクセスと会場の FAQ は前回の公式ページの記載がもと。
+     **確定していない情報は書かない。** 2027 年の出店者が決まったら `#oimo` を差し替え、店名・県名・看板メニューを文字でも載せる。
+   - **次のイベントに切り替えるとき**: 今のトップの中身を `site/<名前>/` へ移し (先頭に `.oimo-ended` の案内)、
+     `history/` の「これまでの開催」の表とセレクタに 1 行足し、下の 20 の項目をそろえて直す。
 
 19. **アクセス解析は Google アナリティクス 4 (GA4)。** `site/oimo-analytics.js` を全ページのヘッダー
    (`partials/header.html`) から読み込む。**測定 ID はこのファイルの `GA_ID` の 1 か所だけ**
@@ -202,6 +180,14 @@
    増やすときは同ファイルのクリックの見分けに足す (`oimo-ui.js` には書かない)。
    お問い合わせの送信完了は `contact-form.js` が `oimo:contact-sent` で知らせる (内容は渡さない)。
    WordPress 時代の WP Statistics はコメントが残っているだけで動いていない。
+
+20. **検索 (SEO) と AI の回答 (AEO) のためにそろえておくもの。** 日程・会場・料金が変わったら、**次の全部を同じ値に直す**:
+   ヒーロー / `.sz-answer` (いつ・どこで・いくらを言い切る 1 段落) / FAQ / `<title>` と `description` (og・twitter も) /
+   JSON-LD の `Event`。ページに書いていないことを JSON-LD にだけ書かない。
+   - 過去の開催は `shoplist-*` と `history/` の先頭の「開催の記録」(`.oimo-record`) に、開催日・会場を文字で載せている。
+   - 日付別・投稿者・カテゴリー・タグの一覧は中身が薄いので `noindex`。`shoplist/` は `shoplist-2023-07/` への転送だけ。
+   - 写真には `alt` を付ける。`llms.txt` と FAQPage の構造化データは、Google が使わないので作らない。
+   - 一覧で小さく並べる写真は `optimize-images.py --dir … --max-edge 900` のように小さくする (Instagram とポータルは取り込み時に自動)。
 
 ## サイトの特徴 (複製時点)
 

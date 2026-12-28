@@ -8,7 +8,7 @@
 // やること:
 //   1. GET /api/public/hp-sponsors?event=<slug> で、ポータルで「HPに載せる」にしたロゴを取得
 //   2. ロゴ画像を site/wp-content/uploads/portal/<slug>/sponsors/ に保存 (使わなくなった画像は消す)
-//   3. site/index.html の <!-- SPONSORS:START --> 〜 <!-- SPONSORS:END --> の中を作り直す
+//   3. イベントのページ (scripts/event-pages.mjs) の <!-- SPONSORS:START --> 〜 <!-- SPONSORS:END --> の中を作り直す
 //      段 (協賛プラン) ごとに 1 行。ロゴの枠の大きさは段ごとにポータルで決めた横幅 (高さはその半分)。
 //      行の style に --oimo-sponsor-w / --oimo-sponsor-h として書き、custom.css の .oimo-sponsor-logos が使う
 //
@@ -28,13 +28,15 @@
 // =============================================================================
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { eventPage, rootPrefix } from './event-pages.mjs';
 
 const TOKEN = process.env.HP_EXHIBITORS_TOKEN || '';
 const PORTAL = (process.env.HP_PORTAL_URL || 'https://event-portal.nonii.co.jp').replace(/\/$/, '');
 const EVENT_SLUG = process.env.OIMO_EVENT_SLUG || 'oimo-fes-fujicity-2026';
 const OUT_DIR = process.env.OUT_DIR || 'site';
 
-const INDEX = path.join(OUT_DIR, 'index.html');
+// 書き込み先はイベントごとのページ (scripts/event-pages.mjs)
+const INDEX = path.join(OUT_DIR, eventPage(EVENT_SLUG));
 const IMAGE_DIR_REL = `wp-content/uploads/portal/${EVENT_SLUG}/sponsors`;
 const IMAGE_DIR = path.join(OUT_DIR, IMAGE_DIR_REL);
 const START = '<!-- SPONSORS:START';
@@ -84,7 +86,7 @@ function render(data, files) {
     if (data.showTierNames && tier.name) lines.push(`      <p class="oimo-sponsors__tier">${esc(tier.name)}</p>`);
     lines.push(`      <div class="oimo-sponsor-logos" style="--oimo-sponsor-w: ${w}px; --oimo-sponsor-h: ${h}px; --oimo-sponsor-gap: ${g}px">`);
     for (const s of tier.sponsors) {
-      const img = `<img src="./${IMAGE_DIR_REL}/${esc(files.get(s.logoUrl))}" alt="${esc(s.name)}" loading="lazy" decoding="async" width="${w}" height="${h}">`;
+      const img = `<img src="${rootPrefix(eventPage(EVENT_SLUG))}${IMAGE_DIR_REL}/${esc(files.get(s.logoUrl))}" alt="${esc(s.name)}" loading="lazy" decoding="async" width="${w}" height="${h}">`;
       const href = safeUrl(s.url);
       lines.push(
         href

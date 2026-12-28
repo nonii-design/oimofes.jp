@@ -1469,23 +1469,23 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
     <a class="oimo-header__logo" href="../" aria-label="おいもフェス ホーム">
       <img src="../wp-content/uploads/2026/09/おいもフェス_ロゴのみ.png" alt="おいもフェス" width="767" height="227" decoding="async">
     </a>
-    <!-- 会場の切り替え (トップページだけで使う)。
-         会場別の中身 (data-oimo-edition) があるページでだけ oimo-ui.js が出す。
-         出せる会場が 1 つのときは hidden のまま。切替日もここが原本。 -->
-    <div class="oimo-header__venue" data-oimo-editions data-oimo-switch="2026-10-26" hidden>
-      <button class="oimo-header__venue-btn" type="button" data-oimo-edition-menu aria-expanded="false" aria-haspopup="true">
-        <span class="oimo-header__venue-now" data-oimo-edition-now>FUJICITY</span>
+    <!-- 会場の切り替え。会場ごとのページへのリンク。
+         body に data-oimo-venue がある会場のページでだけ oimo-ui.js が出す。
+         イベントを足すときは、ここに 1 つリンクを足す (次に開催するものを上に置く)。 -->
+    <div class="oimo-header__venue" data-oimo-venues hidden>
+      <button class="oimo-header__venue-btn" type="button" data-oimo-venue-menu aria-expanded="false" aria-haspopup="true">
+        <span class="oimo-header__venue-now" data-oimo-venue-now>SHIZUOKA</span>
         <svg class="oimo-header__venue-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <div class="oimo-header__venue-list" data-oimo-edition-list hidden>
-        <button type="button" class="oimo-header__venue-opt" data-oimo-edition-tab="fujicity">
-          <span class="oimo-header__venue-opt-name">FUJICITY</span>
-          <span class="oimo-header__venue-opt-when">2026年10月23日〜25日 / 富士中央公園</span>
-        </button>
-        <button type="button" class="oimo-header__venue-opt" data-oimo-edition-tab="shizuoka">
+      <div class="oimo-header__venue-list" data-oimo-venue-list hidden>
+        <a class="oimo-header__venue-opt" href="../" data-oimo-edition-tab="shizuoka">
           <span class="oimo-header__venue-opt-name">SHIZUOKA</span>
           <span class="oimo-header__venue-opt-when">2027年2月26日〜28日 / グランシップ広場</span>
-        </button>
+        </a>
+        <a class="oimo-header__venue-opt" href="../fujicity-2026/" data-oimo-edition-tab="fujicity">
+          <span class="oimo-header__venue-opt-name">FUJICITY</span>
+          <span class="oimo-header__venue-opt-when">2026年10月 富士市 / 開催終了</span>
+        </a>
       </div>
     </div>
     <button class="oimo-header__toggle" type="button" aria-expanded="false" aria-controls="oimo-nav" aria-label="メニューを開く">
@@ -1498,7 +1498,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
       <img class="oimo-nav__logo" src="../wp-content/uploads/2026/09/おいもフェス_ロゴのみ.png" alt="" width="767" height="227" decoding="async">
       <!-- ページ内へのリンク (#…) は、トップページに出てくる順に並べる。
            出店店舗一覧 → おいもでホッ → アクセス → よくある質問 → お問い合わせ。
-           (Instagram / おいもでホッ は体験エリアの直後。Instagram はメニューに出さない)
+           (Instagram / おいもでホッ は出店者募集の直後。Instagram はメニューに出さない)
            別ページのリンク (お知らせ / 過去開催の様子) は位置を変えていない。 -->
       <ul class="oimo-nav__list">
         <li><a href="../">ホーム</a></li>

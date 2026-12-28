@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="ja" prefix="og: https://ogp.me/ns#">
+<head>
+<!-- ▼ 表示のちらつき防止 (scripts では生成していない。手で編集可)
+     スタイルシートが 20 個以上あり、読み込み途中の崩れた状態が一瞬見えてしまうため、
+     準備ができるまで下地をブランドカラーで覆い、整ってからふわりと表示する。
+     JavaScript が無効な場合は何も隠さない (下の class が付かない)。 -->
+<style id="oimo-boot">
+  html.oimo-loading { background-color: #f2be19; }
+  html.oimo-loading body { opacity: 0; }
+  body { opacity: 1; transition: opacity 480ms ease; }
+  @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+</style>
+<script>
+  (function () {
+    var h = document.documentElement;
+    h.className += ' oimo-loading';
+    var shown = false;
+    function reveal() {
+      if (shown) return;
+      shown = true;
+      requestAnimationFrame(function () {
+        h.className = h.className.replace(/\s*\boimo-loading\b/, '') + ' oimo-ready';
+      });
+    }
+    // 書体とスタイルが整ったら表示する
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(reveal); }
+    window.addEventListener('DOMContentLoaded', function () { setTimeout(reveal, 60); });
+    // 何かが失敗しても必ず表示されるようにする保険
+    setTimeout(reveal, 1800);
+  })();
+</script>
+<link rel="preload" as="image" href="../wp-content/uploads/2026/09/おいもフェス_FUJICITY2026_ロゴ_trim.png" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/corporate-logo-bold.woff2" crossorigin>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>おいもフェス FUJICITY 2026（2026年10月23日〜25日 富士中央公園）開催の記録</title>
+<meta name="description" content="おいもフェス FUJICITY 2026 は、2026年10月23日（金）〜25日（日）に静岡県富士市の富士中央公園 イベント広場で開催しました。出店店舗の一覧、会場レイアウト、開催概要をまとめています。次回は2027年2月、東静岡のグランシップ広場です。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://oimofes.jp/fujicity-2026/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="おいもフェス">
+<meta property="og:type" content="website">
+<meta property="og:title" content="おいもフェス FUJICITY 2026（2026年10月23日〜25日 富士中央公園）開催の記録">
+<meta property="og:description" content="おいもフェス FUJICITY 2026 は、2026年10月23日（金）〜25日（日）に静岡県富士市の富士中央公園 イベント広場で開催しました。出店店舗の一覧、会場レイアウト、開催概要をまとめています。次回は2027年2月、東静岡のグランシップ広場です。">
+<meta property="og:url" content="https://oimofes.jp/fujicity-2026/">
+<meta property="og:image" content="https://oimofes.jp/wp-content/uploads/2026/09/%E3%81%8A%E3%81%84%E3%82%82%E3%83%95%E3%82%A7%E3%82%B9_FUJICITY2026_OGP.jpg">
+<meta property="og:image:secure_url" content="https://oimofes.jp/wp-content/uploads/2026/09/%E3%81%8A%E3%81%84%E3%82%82%E3%83%95%E3%82%A7%E3%82%B9_FUJICITY2026_OGP.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@oimo_fes_">
+<meta name="twitter:title" content="おいもフェス FUJICITY 2026（2026年10月23日〜25日 富士中央公園）開催の記録">
+<meta name="twitter:description" content="おいもフェス FUJICITY 2026 は、2026年10月23日（金）〜25日（日）に静岡県富士市の富士中央公園 イベント広場で開催しました。出店店舗の一覧、会場レイアウト、開催概要をまとめています。次回は2027年2月、東静岡のグランシップ広場です。">
+<meta name="twitter:creator" content="@oimo_fes_">
+<meta name="twitter:image" content="https://oimofes.jp/wp-content/uploads/2026/09/%E3%81%8A%E3%81%84%E3%82%82%E3%83%95%E3%82%A7%E3%82%B9_FUJICITY2026_OGP.jpg">
+<script type="application/ld+json" class="oimo-schema">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://oimofes.jp/#organization","name":"株式会社nonii","description":"0〜100歳のお芋でホッ♡ │ 焼き芋 × 食・体験・あそび","url":"https://oimofes.jp/","logo":{"@type":"ImageObject","url":"https://oimofes.jp/wp-content/uploads/2024/12/%E3%81%8A%E3%81%84%E3%82%82%E3%83%95%E3%82%A7%E3%82%B9-SHIZUOKA%E5%B9%B4%E5%8F%B7%E3%81%AA%E3%81%97.png","@id":"https://oimofes.jp/#organizationLogo","width":600,"height":360},"image":{"@id":"https://oimofes.jp/#organizationLogo"},"sameAs":["https://twitter.com/oimo_fes_","https://www.instagram.com/oimo.fes/"],"alternateName":"nonii, Inc."},{"@type":"WebSite","@id":"https://oimofes.jp/#website","url":"https://oimofes.jp/","name":"おいもフェス","description":"0〜100歳のお芋でホッ♡ │ 焼き芋 × 食・体験・あそび","inLanguage":"ja","publisher":{"@id":"https://oimofes.jp/#organization"}},{"@type":"BreadcrumbList","@id":"https://oimofes.jp/fujicity-2026/#breadcrumblist","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://oimofes.jp/"},{"@type":"ListItem","position":2,"name":"おいもフェス FUJICITY 2026","item":"https://oimofes.jp/fujicity-2026/"}]},{"@type":"WebPage","@id":"https://oimofes.jp/fujicity-2026/#webpage","url":"https://oimofes.jp/fujicity-2026/","name":"おいもフェス FUJICITY 2026（2026年10月23日〜25日 富士中央公園）開催の記録","description":"おいもフェス FUJICITY 2026 は、2026年10月23日（金）〜25日（日）に静岡県富士市の富士中央公園 イベント広場で開催しました。出店店舗の一覧、会場レイアウト、開催概要をまとめています。次回は2027年2月、東静岡のグランシップ広場です。","inLanguage":"ja","isPartOf":{"@id":"https://oimofes.jp/#website"},"breadcrumb":{"@id":"https://oimofes.jp/fujicity-2026/#breadcrumblist"},"about":{"@id":"https://oimofes.jp/fujicity-2026/#event"}},{"@type":"Event","@id":"https://oimofes.jp/fujicity-2026/#event","name":"おいもフェス FUJICITY 2026","description":"静岡県富士市で開催した、焼き芋とおいもスイーツのイベント。","startDate":"2026-10-23T10:00:00+09:00","endDate":"2026-10-25T16:30:00+09:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","isAccessibleForFree":false,"inLanguage":"ja","url":"https://oimofes.jp/fujicity-2026/","image":["https://oimofes.jp/wp-content/uploads/2026/09/%E3%81%8A%E3%81%84%E3%82%82%E3%83%95%E3%82%A7%E3%82%B9_FUJICITY2026_OGP.jpg"],"location":{"@type":"Place","name":"富士中央公園 イベント広場","address":{"@type":"PostalAddress","streetAddress":"蓼原町","addressLocality":"富士市","addressRegion":"静岡県","addressCountry":"JP"}},"organizer":{"@type":"Organization","name":"株式会社nonii","url":"https://nonii.co.jp/"}}]}</script>
+<link rel="icon" href="../wp-content/uploads/2022/12/cropped-おいもがすき。-e1669991690846-32x32.jpg" sizes="32x32">
+<link rel="icon" href="../wp-content/uploads/2022/12/cropped-おいもがすき。-e1669991690846-192x192.jpg" sizes="192x192">
+<link rel="apple-touch-icon" href="../wp-content/uploads/2022/12/cropped-おいもがすき。-e1669991690846-180x180.jpg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="../custom.css">
+<script src="../oimo-ui.js" defer></script>
+</head>
+<!-- id="colibri" は、他ページ (Colibri 製) と共通のスタイルを同じ指定で当てるために残している -->
+<body id="colibri" class="oimo-home" data-oimo-venue="fujicity">
+<a class="oimo-skip" href="#main">コンテンツへスキップ</a>
+<!-- HEADER:START (partials/header.html から scripts/sync-partials.mjs が生成。直接編集しない) -->
+<!-- アクセス解析 (GA4)。測定 ID は site/oimo-analytics.js の GA_ID -->
+<script src="../oimo-analytics.js" async></script>
+<div class="oimo-header-slot">
+<header class="oimo-header" role="banner">
+  <div class="oimo-header__inner">
+    <a class="oimo-header__logo" href="../" aria-label="おいもフェス ホーム">
+      <img src="../wp-content/uploads/2026/09/おいもフェス_ロゴのみ.png" alt="おいもフェス" width="767" height="227" decoding="async">
+    </a>
+    <!-- 会場の切り替え。会場ごとのページへのリンク。
+         body に data-oimo-venue がある会場のページでだけ oimo-ui.js が出す。
+         イベントを足すときは、ここに 1 つリンクを足す (次に開催するものを上に置く)。 -->
+    <div class="oimo-header__venue" data-oimo-venues hidden>
+      <button class="oimo-header__venue-btn" type="button" data-oimo-venue-menu aria-expanded="false" aria-haspopup="true">
+        <span class="oimo-header__venue-now" data-oimo-venue-now>SHIZUOKA</span>
+        <svg class="oimo-header__venue-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="oimo-header__venue-list" data-oimo-venue-list hidden>
+        <a class="oimo-header__venue-opt" href="../" data-oimo-edition-tab="shizuoka">
+          <span class="oimo-header__venue-opt-name">SHIZUOKA</span>
+          <span class="oimo-header__venue-opt-when">2027年2月26日〜28日 / グランシップ広場</span>
+        </a>
+        <a class="oimo-header__venue-opt" href="../fujicity-2026/" data-oimo-edition-tab="fujicity">
+          <span class="oimo-header__venue-opt-name">FUJICITY</span>
+          <span class="oimo-header__venue-opt-when">2026年10月 富士市 / 開催終了</span>
+        </a>
+      </div>
+    </div>
+    <button class="oimo-header__toggle" type="button" aria-expanded="false" aria-controls="oimo-nav" aria-label="メニューを開く">
+      <span class="oimo-header__bar"></span>
+      <span class="oimo-header__bar"></span>
+      <span class="oimo-header__bar"></span>
+    </button>
+    <nav id="oimo-nav" class="oimo-nav" aria-label="メインメニュー">
+      <!-- スマホのメニューパネルの見出し。パソコン表示では非表示 (custom.css) -->
+      <img class="oimo-nav__logo" src="../wp-content/uploads/2026/09/おいもフェス_ロゴのみ.png" alt="" width="767" height="227" decoding="async">
+      <!-- ページ内へのリンク (#…) は、トップページに出てくる順に並べる。
+           出店店舗一覧 → おいもでホッ → アクセス → よくある質問 → お問い合わせ。
+           (Instagram / おいもでホッ は出店者募集の直後。Instagram はメニューに出さない)
+           別ページのリンク (お知らせ / 過去開催の様子) は位置を変えていない。 -->
+      <ul class="oimo-nav__list">
+        <li><a href="../">ホーム</a></li>
+        <li><a href="../information/">お知らせ</a></li>
+        <li><a href="../#oimo">出店店舗一覧</a></li>
+        <li><a href="../history/">過去開催の様子</a></li>
+        <li><a href="../#photo">おいもでホッ</a></li>
+        <li><a href="../#access">アクセス</a></li>
+        <li><a href="../#faq">よくある質問</a></li>
+        <li><a href="../#contact">お問い合わせ</a></li>
+      </ul>
+    </nav>
+    <div class="oimo-nav__overlay" aria-hidden="true"></div>
+  </div>
+</header>
+</div>
+<!-- HEADER:END -->
+<main id="main">
+<!-- 終わったイベントの記録のページ。次のイベントの案内を先頭に出す -->
+<p class="oimo-ended"><span>このイベントは終了しました。ご来場ありがとうございました。</span> <a href="../">次回は 2027年2月26日〜28日、おいもフェス SHIZUOKA 2027</a></p>
+<section class="oimo-hero" id="hero">
+  <div class="oimo-hero__inner">
+    <div class="oimo-hero__content">
+      <!-- スマホでは、おいもとロゴを別のレイヤーとして重ねる。
+           data-oimo-parallax はスクロールに対する速さ (oimo-ui.js が読む)。
+           奥のおいもをゆっくり、手前のロゴを速く動かして視差を出す。
+           おいもは背景ではなく画像として置き、ボタンをその下に流す (custom.css の @media) -->
+      <div class="oimo-hero__lead">
+        <div class="oimo-hero__layer oimo-hero__layer--potato" data-oimo-parallax="0.18">
+          <img class="oimo-hero__potato" src="../wp-content/uploads/2026/09/おいも_単体.jpg" alt="" width="234" height="704" decoding="async">
+        </div>
+        <h1 class="oimo-hero__title oimo-hero__layer" data-oimo-parallax="-0.07">
+          <img src="../wp-content/uploads/2026/09/おいもフェス_FUJICITY2026_ロゴ_trim.png" alt="おいもフェス FUJICITY 2026" width="1418" height="471" fetchpriority="high" decoding="async">
+        </h1>
+      </div>
+      <div class="oimo-hero__actions">
+        <a class="h-button" href="https://www.instagram.com/oimo.fes/" target="_blank" rel="noopener">
+          <span>おいもフェス Instagram</span><svg class="oimo-icon oimo-icon--btn" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 1896.0833"><path d="M1024 896q0-106-75-181t-181-75-181 75-75 181 75 181 181 75 181-75 75-181zm138 0q0 164-115 279t-279 115-279-115-115-279 115-279 279-115 279 115 115 279zm108-410q0 38-27 65t-65 27-65-27-27-65 27-65 65-27 65 27 27 65zM768 266q-7 0-76.5-.5t-105.5 0-96.5 3-103 10T315 297q-50 20-88 58t-58 88q-11 29-18.5 71.5t-10 103-3 96.5 0 105.5.5 76.5-.5 76.5 0 105.5 3 96.5 10 103T169 1349q20 50 58 88t88 58q29 11 71.5 18.5t103 10 96.5 3 105.5 0 76.5-.5 76.5.5 105.5 0 96.5-3 103-10 71.5-18.5q50-20 88-58t58-88q11-29 18.5-71.5t10-103 3-96.5 0-105.5-.5-76.5.5-76.5 0-105.5-3-96.5-10-103T1367 443q-20-50-58-88t-88-58q-29-11-71.5-18.5t-103-10-96.5-3-105.5 0-76.5.5zm768 630q0 229-5 317-10 208-124 322t-322 124q-88 5-317 5t-317-5q-208-10-322-124T5 1213q-5-88-5-317t5-317q10-208 124-322t322-124q88-5 317-5t317 5q208 10 322 124t124 322q5 88 5 317z"></path></svg>
+        </a>
+        <a class="h-button oimo-hero-btn--light" href="../"><span>次回 SHIZUOKA 2027 を見る</span></a>
+      </div>
+      <!-- 開催中だけ使っていたボタン。会期 (10/25 まで) を過ぎたので出ない。中身はポータルから書き換わる -->
+      <div class="oimo-hero__actions" data-oimo-from="" data-oimo-to="2026-10-25" hidden>
+        <!-- ボランティア募集。data-oimo-from / data-oimo-to の期間だけ表示される
+             (値は scripts/fetch-display-slots.mjs がイベント管理ポータルから取り込む) -->
+        <a class="h-button oimo-hero-btn--light" id="volunteer"
+           href="https://prtimes.jp/main/html/rd/p/000000224.000101362.html" target="_blank" rel="noopener" data-oimo-from="" data-oimo-to="" data-oimo-force="off">
+          <span>ボランティア募集</span>
+          <svg class="oimo-icon oimo-icon--btn" aria-hidden="true" focusable="false" viewBox="0 0 1792 1896.0833"><path d="M1408 928v320q0 119-84.5 203.5T1120 1536H288q-119 0-203.5-84.5T0 1248V416q0-119 84.5-203.5T288 128h704q14 0 23 9t9 23v64q0 14-9 23t-23 9H288q-66 0-113 47t-47 113v832q0 66 47 113t113 47h832q66 0 113-47t47-113V928q0-14 9-23t23-9h64q14 0 23 9t9 23zm384-864v512q0 26-19 45t-45 19-45-19l-176-176-652 652q-10 10-23 10t-23-10L695 983q-10-10-10-23t10-23l652-652-176-176q-19-19-19-45t19-45 45-19h512q26 0 45 19t19 45z"></path></svg>
+        </a>
+        <!-- SLOT:START ticket.button (ポータルの「HP掲載スケジュール」から scripts/fetch-display-slots.mjs が生成。直接編集しない) -->
+        <a class="h-button" href="https://ticketto.jp/tickets/oimo-fes-fujicity-2026" target="_blank" rel="noopener" data-oimo-from="" data-oimo-to="">
+          <span>入場チケット</span><svg class="oimo-icon oimo-icon--btn" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1792 1896.0833"><path d="M1024 452l316 316-572 572-316-316zm-211 979l618-618q19-19 19-45t-19-45l-362-362q-18-18-45-18t-45 18L361 979q-19 19-19 45t19 45l362 362q18 18 45 18t45-18zm889-637l-907 908q-37 37-90.5 37t-90.5-37l-126-126q56-56 56-136t-56-136-136-56-136 56L91 1178q-37-37-37-90.5T91 997L998 91q37-37 90.5-37t90.5 37l125 125q-56 56-56 136t56 136 136 56 136-56l126 125q37 37 37 90.5t-37 90.5z"></path></svg>
+        </a>
+<!-- SLOT:END -->
+      </div>
+    </div>
+  </div>
+</section>
+<!-- SLOT:START notice.top (ポータルの「HP掲載スケジュール」から scripts/fetch-display-slots.mjs が生成。直接編集しない) -->
+<!-- SLOT:END -->
+<section class="oimo-section oimo-section--yellow oimo-section--tight" id="info">
+  <div class="oimo-section__inner oimo-section__inner--narrow">
+<div class="oimo-info">
+  <img class="oimo-info__badge" src="../wp-content/uploads/2026/09/ランキングバッジ.png" width="640" height="286" alt="静岡最大級 2年連続 第1位 県内イベントランキング" loading="lazy" decoding="async" />
+  <p class="oimo-info__note">※2024年、2025年連続 ＠エス及びウォーカープラスのデイリーランキングにて1位の2冠実績</p>
+
+  <img class="oimo-info__logo" src="../wp-content/uploads/2026/09/おいもフェス_FUJICITY2026_ロゴ_中央.png" width="1080" height="356" alt="おいもフェス FUJICITY 2026" loading="lazy" decoding="async" />
+
+  <p class="oimo-info__pill">開催期間</p>
+  <p class="oimo-info__lines">
+    2026年10月23日（金）〜10月25日（日）<br />
+    金・土曜日：10:00〜17:00<br />
+    日曜日：10:00〜16:30
+  </p>
+
+  <p class="oimo-info__pill">場所</p>
+  <p class="oimo-info__place">富士中央公園 イベント広場</p>
+  <p class="oimo-info__sub">駐車場 無料</p>
+
+  <img class="oimo-info__fee" src="../wp-content/uploads/2026/09/入場料.png" width="640" height="367" alt="入場料 前売り450円（税込） 当日500円（税込） 小学生まで無料" loading="lazy" decoding="async" />
+  <p class="oimo-info__note oimo-info__note--fee">※ ご入場の際は、前売り・当日券ともに入場バンドをお渡しします（曜日ごとに色が異なります）</p>
+</div>
+  </div>
+</section>
+<section class="oimo-section" id="about">
+  <div class="oimo-section__inner">
+    <h2>おいも × 食・体験・あそび</h2>
+    <p class="oimo-lead">0〜100歳のお芋でホッ♡<br>静岡・東海エリア最大の焼き芋イベント！</p>
+    <div class="oimo-grid oimo-grid--3">
+      <a class="oimo-card oimo-area oimo-area--link" href="#oimo" data-reveal title="全国おいもエリアの店舗一覧を見る">
+        <h3 class="oimo-card__title">全国おいもエリア</h3>
+        <img loading="lazy" decoding="async" alt="全国おいもエリア" width="1080" height="1080" src="../wp-content/uploads/2026/02/全国地図.jpg" srcset="../wp-content/uploads/2026/02/全国地図.jpg 1080w, ../wp-content/uploads/2026/02/全国地図-300x300.jpg 300w, ../wp-content/uploads/2026/02/全国地図-1024x1024.jpg 1024w, ../wp-content/uploads/2026/02/全国地図-150x150.jpg 150w, ../wp-content/uploads/2026/02/全国地図-768x768.jpg 768w" sizes="(max-width: 1080px) 100vw, 1080px"><span class="oimo-area__more">店舗一覧を見る →</span>
+      </a>
+      <a class="oimo-card oimo-area oimo-area--link" href="#gourmet" data-reveal title="グルメエリアの店舗一覧を見る">
+        <h3 class="oimo-card__title">グルメエリア</h3>
+        <img loading="lazy" decoding="async" alt="グルメエリア" width="1080" height="1080" src="../wp-content/uploads/2026/09/グルメエリア.jpg" srcset="../wp-content/uploads/2026/09/グルメエリア.jpg 1080w, ../wp-content/uploads/2026/09/グルメエリア-300x300.jpg 300w, ../wp-content/uploads/2026/09/グルメエリア-768x768.jpg 768w, ../wp-content/uploads/2026/09/グルメエリア-1024x1024.jpg 1024w" sizes="(max-width: 1080px) 100vw, 1080px">
+      <span class="oimo-area__more">店舗一覧を見る →</span>
+      </a>
+      <a class="oimo-card oimo-area oimo-area--link" href="#experience" data-reveal title="体験あそびエリアの店舗一覧を見る">
+        <h3 class="oimo-card__title">体験あそびエリア</h3>
+        <img loading="lazy" decoding="async" alt="体験あそびエリア" width="673" height="671" src="../wp-content/uploads/2023/06/cropped-IMG_0342.jpg" srcset="../wp-content/uploads/2023/06/cropped-IMG_0342.jpg 673w, ../wp-content/uploads/2023/06/cropped-IMG_0342-300x300.jpg 300w, ../wp-content/uploads/2023/06/cropped-IMG_0342-150x150.jpg 150w" sizes="(max-width: 673px) 100vw, 673px">
+      <span class="oimo-area__more">店舗一覧を見る →</span>
+      </a>
+    </div>
+  </div>
+</section>
+<section class="oimo-section oimo-section--tint" id="layout">
+  <div class="oimo-section__inner">
+    <h2>会場レイアウト</h2>
+<!-- 会場レイアウト (エリアマップ)。画像でプレビューし、押すと全画面で開く (oimo-ui.js の「7. 会場レイアウトの全画面表示」)。
+         細かい文字は PDF のほうが鮮明なので、PDF も開けるようにしている。
+         差し替えるときは同じ名前で PDF と画像 (2000px / 1200px / 768px) を置き換える。
+         PDF は共有しやすいよう短い URL (https://oimofes.jp/map.pdf) にするため、site/ 直下に置いている -->
+    <figure class="oimo-layoutmap" data-reveal>
+      <button class="oimo-layoutmap__open" type="button" data-oimo-layout-open aria-label="会場レイアウトを全画面で見る">
+        <img src="../wp-content/uploads/2026/10/おいもフェスFUJICITY_会場レイアウト.jpg" srcset="../wp-content/uploads/2026/10/おいもフェスFUJICITY_会場レイアウト-768x543.jpg 768w, ../wp-content/uploads/2026/10/おいもフェスFUJICITY_会場レイアウト-1200x849.jpg 1200w, ../wp-content/uploads/2026/10/おいもフェスFUJICITY_会場レイアウト.jpg 2000w" sizes="(max-width: 1100px) 100vw, 1060px" width="2000" height="1415" loading="lazy" decoding="async" alt="おいもフェス FUJICITY 会場レイアウト（エリアマップ）。富士中央公園の会場図と、全国おいもエリア・全国グルメエリア・生産者エリア・あそびエリアの出店店舗一覧">
+        <span class="oimo-layoutmap__hint" aria-hidden="true">全画面で見る</span>
+      </button>
+      <figcaption class="oimo-layoutmap__actions">
+        <button class="h-button" type="button" data-oimo-layout-open>
+          <span>全画面で見る</span><svg class="oimo-icon oimo-icon--btn" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+        <a class="h-button oimo-hero-btn--light" href="../map.pdf" target="_blank" rel="noopener">
+          <span>PDFで拡大して見る</span><svg class="oimo-icon oimo-icon--btn" aria-hidden="true" focusable="false" viewBox="0 0 1792 1896.0833"><path d="M1408 928v320q0 119-84.5 203.5T1120 1536H288q-119 0-203.5-84.5T0 1248V416q0-119 84.5-203.5T288 128h704q14 0 23 9t9 23v64q0 14-9 23t-23 9H288q-66 0-113 47t-47 113v832q0 66 47 113t113 47h832q66 0 113-47t47-113V928q0-14 9-23t23-9h64q14 0 23 9t9 23zm384-864v512q0 26-19 45t-45 19-45-19l-176-176-652 652q-10 10-23 10t-23-10L695 983q-10-10-10-23t10-23l652-652-176-176q-19-19-19-45t19-45 45-19h512q26 0 45 19t19 45z"></path></svg>
+        </a>
+      </figcaption>
+    </figure>
+    <dialog class="oimo-viewer" data-oimo-layout-viewer aria-label="会場レイアウト">
+      <div class="oimo-viewer__bar">
+        <p class="oimo-viewer__title">会場レイアウト</p>
+        <a class="oimo-viewer__btn" href="../map.pdf" target="_blank" rel="noopener">PDF</a>
+        <button class="oimo-viewer__btn" type="button" data-oimo-viewer-zoom aria-pressed="false">拡大</button>
+        <button class="oimo-viewer__btn oimo-viewer__btn--close" type="button" data-oimo-viewer-close aria-label="閉じる">×</button>
+      </div>
+      <div class="oimo-viewer__stage" data-oimo-viewer-stage>
+        <img src="../wp-content/uploads/2026/10/おいもフェスFUJICITY_会場レイアウト.jpg" width="2000" height="1415" alt="" decoding="async" loading="lazy" draggable="false">
+      </div>
+      <p class="oimo-viewer__tip">2本の指で拡大・縮小、ダブルタップで拡大できます。<wbr>横向きにすると大きく見られます。</p>
+    </dialog>
+  </div>
+</section>
+<section class="oimo-section" id="oimo">
+  <div class="oimo-section__inner">
+    <h2>全国おいもエリア – 店舗一覧</h2>
+    <!-- SHOPS:UPDATING oimo (ポータルの「順次更新中」チェックに合わせて scripts/fetch-hp-exhibitors.mjs が書き換える) -->
+    <!-- /SHOPS:UPDATING -->
+    <!-- SHOPS:NOTICE oimo (ポータルから店舗一覧が届いたため scripts/fetch-hp-exhibitors.mjs が空にした) -->
+    <!-- /SHOPS:NOTICE -->
+    <!-- SHOPS:START oimo (data/shops.json から scripts/build-shops.mjs が生成。直接編集しない) -->
+    <div class="oimo-grid oimo-grid--2 oimo-shops">
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/sazanka.oimo/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/a00b7b9d-0917-4148-9628-f560e3f10b85-171l3l3.jpg" alt="sweets&amp;healthy SAZANKA" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">sweets&amp;healthy SAZANKA<span class="oimo-shop__area">［宮崎］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/imoya_mitsunotsuki/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/3adec433-ec66-4b07-bc6b-816f55c05d8f-12k4hwu.jpg" alt="芋屋　蜜の月　倉敷本店" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">芋屋　蜜の月　倉敷本店<span class="oimo-shop__area">［岡山］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/imoya_mitsusaburo/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/bc995b2d-a1b4-4a80-aa64-3a3992e899c7-1f8tc34.jpg" alt="芋屋蜜三郎" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">芋屋蜜三郎<span class="oimo-shop__area">［岡山］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <div class="oimo-shop__link"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/16cb7583-49bf-481a-a79e-c26bfcba2a97-i5okb9.jpg" alt="神戸芋屋 志のもと" loading="lazy" decoding="async"></div>
+        <h3 class="oimo-shop__name">神戸芋屋 志のもと<span class="oimo-shop__area">［兵庫］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/imo_no_su_namba/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/fcefc6f4-6e9f-47ac-b43f-54465efe4b26-ldvd2n.jpg" alt="芋の巣" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">芋の巣<span class="oimo-shop__area">［大阪］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/imotoyasai_shijokawaramachi/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/4cc34c11-6693-4c73-8b98-4f5fba07a473-bc5ps7.jpg" alt="京都芋屋 芋と野菜" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">京都芋屋 芋と野菜<span class="oimo-shop__area">［京都］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/hoshiimono100ka/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/f1b05bf0-faf0-4687-971b-af237865d91b-1tgbdeo.jpg" alt="干し芋専門店ほしいもの百貨" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">干し芋専門店ほしいもの百貨<span class="oimo-shop__area">［茨城］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/mitsuimodokoro_enmusubi/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/c22e039d-77b9-4cd5-9c01-64876ecc3869-1al0f6b.jpg" alt="お芋処えんむすび" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">お芋処えんむすび<span class="oimo-shop__area">［岐阜］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/imomitsu.2023/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/5ef88258-137e-4ae8-92a1-4fdfac8c7502-gfxahu.jpg" alt="THE IMOMITSU" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">THE IMOMITSU<span class="oimo-shop__area">［茨城］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/imofukudo/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/0b51ee1f-1850-4514-9dd8-0524af59648d-yn82hj.jpg" alt="小江戸川越 芋福堂" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">小江戸川越 芋福堂<span class="oimo-shop__area">［埼玉］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/watanabenasien/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/e6a51cbc-0ca5-4447-bf57-1b1a5f1fcff4-1i9w6k0.jpg" alt="壺焼き芋 なべちゃん" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">壺焼き芋 なべちゃん<span class="oimo-shop__area">［埼玉］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/imoyasu2005/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/ca73c581-280a-4a4d-ac4f-915091f7ab52-43twi7.jpg" alt="焼き芋専門店 芋やす" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">焼き芋専門店 芋やす<span class="oimo-shop__area">［浅草］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/oimocafe_3710/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/8add27c2-6705-4132-b451-dbc6f991562c-mkwbt.jpg" alt="おいもカフェ みなと屋" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">おいもカフェ みなと屋<span class="oimo-shop__area">［神奈川］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/imo_tetsu/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/d44394dd-69cd-4695-8e68-3608b9e7f05e-zli38l.jpg" alt="甲州芋徹" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">甲州芋徹<span class="oimo-shop__area">［山梨］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/oimodo_takajo/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/fb382a88-ae54-4c40-875c-96236241320f-cl4ecv.jpg" alt="oimodo" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">oimodo<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/oimococo_official/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/bc32cd18-b754-4fe3-b8d8-99eee33a3bfa-z557a2.jpg" alt="oimo&amp;coco." loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">oimo&amp;coco.<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+    </div>
+    <!-- SHOPS:END -->
+  </div>
+</section>
+<section class="oimo-section oimo-section--tight" id="producers">
+  <div class="oimo-section__inner">
+    <h2>生産者エリア – 店舗一覧</h2>
+    <!-- SHOPS:UPDATING producers (ポータルの「順次更新中」チェックに合わせて scripts/fetch-hp-exhibitors.mjs が書き換える) -->
+    <!-- /SHOPS:UPDATING -->
+    <!-- SHOPS:NOTICE producers (ポータルから店舗一覧が届いたため scripts/fetch-hp-exhibitors.mjs が空にした) -->
+    <!-- /SHOPS:NOTICE -->
+    <!-- SHOPS:START producers (data/shops.json から scripts/build-shops.mjs が生成。直接編集しない) -->
+    <div class="oimo-grid oimo-grid--3 oimo-shops">
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/energy_farm_/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/fbdfe791-6c31-464e-b937-4ad2d3661db9-u4iiic.jpg" alt="株式会社 エナジーファーム" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">株式会社 エナジーファーム<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/tanabeck/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/280f6fde-01ba-492c-8f1d-02d4b297c3ee-1r4gqoj.jpg" alt="ふもとも農園" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">ふもとも農園<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+    </div>
+    <!-- SHOPS:END -->
+  </div>
+</section>
+<section class="oimo-section oimo-section--tight" id="gourmet">
+  <div class="oimo-section__inner">
+    <h2>全国グルメエリア – 店舗一覧</h2>
+    <!-- SHOPS:UPDATING gourmet (ポータルの「順次更新中」チェックに合わせて scripts/fetch-hp-exhibitors.mjs が書き換える) -->
+    <!-- /SHOPS:UPDATING -->
+    <!-- SHOPS:NOTICE gourmet (ポータルから店舗一覧が届いたため scripts/fetch-hp-exhibitors.mjs が空にした) -->
+    <!-- /SHOPS:NOTICE -->
+    <!-- SHOPS:START gourmet (data/shops.json から scripts/build-shops.mjs が生成。直接編集しない) -->
+    <div class="oimo-grid oimo-grid--3 oimo-shops">
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/b_frites214/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/7ac61513-05cc-4ed9-adb2-1dda92980a59-um4pg1.jpg" alt="B-FRITES" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">B-FRITES<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/garciabrewing.shizuoka/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/8a8ffc1c-7f77-48de-ae95-dd19e3bc0564-h9elmz.jpg" alt="GARCIA BREWING" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">GARCIA BREWING<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/6spice6/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/8114ea67-b347-4616-9614-065aed7f1ccc-1evuih2.jpg" alt="Spice6" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">Spice6<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/tacocafe1101/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/41cd64ed-dcd1-49c1-acb6-ce12dc0b915c-ngx2lq.jpg" alt="TACOCAFE" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">TACOCAFE<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/warabiya_mishima/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/cc391f9f-dffb-4025-b46b-ec336179b104-1svmo4a.jpg" alt="WARABIYA" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">WARABIYA<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/ocean_151/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/51ddbf78-20aa-4457-9a2b-7879aab6ce73-4ls04q.jpg" alt="アオモリヤ" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">アオモリヤ<span class="oimo-shop__area">［青森］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/guri.shizuoka/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/9ffb5c9f-5506-47a5-b25b-1151a843ed62-18wjwgh.jpg" alt="おにぎり具利" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">おにぎり具利<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/yumechu_takasago/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/ebf6831b-54a2-4159-a674-d108f9409bfc-5kx2jt.jpg" alt="とり途家" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">とり途家<span class="oimo-shop__area">［宮城］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/m.asumasu/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/720f4ca5-1a85-435c-9789-9c7d84d9ada1-13n8m3b.jpg" alt="串や黒丸" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">串や黒丸<span class="oimo-shop__area">［愛知］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/hoshina_seinikuten/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/f0debf7d-4489-4308-8af3-ec8e6673a0a5-1sbfj5d.jpg" alt="保科精肉店" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">保科精肉店<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/nossonosso546/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/0abfab38-1934-4789-a071-4e1d48682370-1nm06mq.jpg" alt="青空ブックカフェ Nosso Nosso" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">青空ブックカフェ Nosso Nosso<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/goodtimingtea_shizuoka/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/a8d26624-4f91-4eac-beac-c4e2a0870453-g09tp4.jpg" alt="GOOD TIMING TEA" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">GOOD TIMING TEA<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+    </div>
+    <!-- SHOPS:END -->
+  </div>
+</section>
+<section class="oimo-section oimo-section--tight" id="experience">
+  <div class="oimo-section__inner">
+    <h2>体験・あそび・物販エリア – 店舗一覧</h2>
+    <!-- SHOPS:UPDATING experience (ポータルの「順次更新中」チェックに合わせて scripts/fetch-hp-exhibitors.mjs が書き換える) -->
+    <!-- /SHOPS:UPDATING -->
+    <!-- SHOPS:NOTICE experience (ポータルから店舗一覧が届いたため scripts/fetch-hp-exhibitors.mjs が空にした) -->
+    <!-- /SHOPS:NOTICE -->
+    <!-- SHOPS:START experience (data/shops.json から scripts/build-shops.mjs が生成。直接編集しない) -->
+    <div class="oimo-grid oimo-grid--3 oimo-shops">
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/fluffycrown_krk/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/cac81186-a04c-4069-b7b0-98c50ffc3f97-2lhoh4.jpg" alt="Fluffycrown" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">Fluffycrown<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/hand_made_jewelry_kiyo/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/5192900e-517f-43e4-8ba1-47e16a65cc4b-fuk63c.jpg" alt="HANDMADE JEWELRY聖" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">HANDMADE JEWELRY聖<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/maruhana.aoi/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/2f51d0ca-5e67-42b3-8578-827b4222f683-1snwr7.jpg" alt="maruhana" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">maruhana<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/sail.accessory/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/6d8646e4-976b-4e5e-aeac-5730160bd3c4-1ec78m1.jpg" alt="sail accessory" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">sail accessory<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/amefuzi/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/54a2306c-01a4-4b69-ba74-909b9f5b574b-1cd30lg.jpg" alt="アメ富士" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">アメ富士<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/ondine_lunaire/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/db4f426b-247e-4b94-aa89-fa45eea4dffe-1tr7ssc.jpg" alt="Ondine lunaire" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">Ondine lunaire<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+      <article class="oimo-card oimo-shop" data-reveal>
+        <a class="oimo-shop__link" href="https://www.instagram.com/repos_smile/" target="_blank" rel="noopener"><img src="../wp-content/uploads/portal/oimo-fes-fujicity-2026/2ca46933-2843-442f-b82b-19f780b8be76-igyr4n.jpg" alt="Repos" loading="lazy" decoding="async"></a>
+        <h3 class="oimo-shop__name">Repos<span class="oimo-shop__area">［静岡］</span></h3>
+      </article>
+    </div>
+    <!-- SHOPS:END -->
+  </div>
+</section>
+
+
+<section class="oimo-section" id="team">
+  <div class="oimo-section__inner">
+    <h2>主催・運営</h2>
+    <a class="oimo-figure oimo-figure--logo" href="https://nonii.co.jp/" target="_blank" rel="noopener" data-reveal><img loading="lazy" decoding="async" alt="株式会社nonii" width="17008" height="5670" src="../wp-content/uploads/2024/01/nonii_logo@4x.png" srcset="../wp-content/uploads/2024/01/nonii_logo@4x.png 17008w, ../wp-content/uploads/2024/01/nonii_logo@4x-300x100.png 300w, ../wp-content/uploads/2024/01/nonii_logo@4x-1024x341.png 1024w, ../wp-content/uploads/2024/01/nonii_logo@4x-768x256.png 768w, ../wp-content/uploads/2024/01/nonii_logo@4x-1536x512.png 1536w, ../wp-content/uploads/2024/01/nonii_logo@4x-2048x683.png 2048w" sizes="(max-width: 17008px) 100vw, 17008px"></a>
+    <h2 class="oimo-section__h2-gap">スポンサー企業</h2>
+    <!-- SPONSORS:START (ポータルの「HPのスポンサー欄」から scripts/fetch-hp-sponsors.mjs が書き換える。手で編集しない) -->
+    <!-- ポータルでロゴを1社以上「HPに載せる」にして保存するまでは、下の手作業のロゴがそのまま出る -->
+    <div class="oimo-logos oimo-logos--sponsor" data-reveal>
+      <a class="oimo-logos__item" href="https://premium-water.net/" target="_blank" rel="noopener"><img src="../wp-content/uploads/2026/10/協賛_プレミアムウォーター.jpg" srcset="../wp-content/uploads/2026/10/協賛_プレミアムウォーター-720x422.jpg 720w, ../wp-content/uploads/2026/10/協賛_プレミアムウォーター.jpg 1200w" sizes="(max-width: 575px) 80vw, 360px" width="1200" height="704" loading="lazy" decoding="async" alt="PREMIUM WATER（プレミアムウォーター）"></a>
+      <a class="oimo-logos__item" href="https://www.pal-system.co.jp/introduction/" target="_blank" rel="noopener"><img src="../wp-content/uploads/2026/10/協賛_パルシステム静岡.jpg" srcset="../wp-content/uploads/2026/10/協賛_パルシステム静岡-720x422.jpg 720w, ../wp-content/uploads/2026/10/協賛_パルシステム静岡.jpg 1200w" sizes="(max-width: 575px) 80vw, 360px" width="1200" height="704" loading="lazy" decoding="async" alt="パルシステム静岡"></a>
+      <a class="oimo-logos__item" href="https://www.ja-fujiizu.or.jp/" target="_blank" rel="noopener"><img src="../wp-content/uploads/2026/10/協賛_JA富士伊豆.jpg" srcset="../wp-content/uploads/2026/10/協賛_JA富士伊豆-720x422.jpg 720w, ../wp-content/uploads/2026/10/協賛_JA富士伊豆.jpg 1200w" sizes="(max-width: 575px) 80vw, 360px" width="1200" height="704" loading="lazy" decoding="async" alt="JA富士伊豆（箱根西麓三島野菜）"></a>
+    </div>
+    <!-- SPONSORS:END -->
+    <h2 class="oimo-section__h2-gap">後援</h2>
+    <div class="oimo-supporter" data-reveal>
+      <a class="oimo-supporter__link" href="https://www.city.fuji.shizuoka.jp/" target="_blank" rel="noopener">
+        <img class="oimo-supporter__mark" src="../wp-content/uploads/2026/10/後援_富士市章-160.png" srcset="../wp-content/uploads/2026/10/後援_富士市章-160.png 160w, ../wp-content/uploads/2026/10/後援_富士市章.png 320w" sizes="72px" width="320" height="336" loading="lazy" decoding="async" alt="">
+        <span class="oimo-supporter__name">富士市</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="oimo-section oimo-access" id="access">
+  <div class="oimo-section__inner oimo-section__inner--narrow">
+    <a class="oimo-access__pin" href="https://maps.app.goo.gl/BZdXsXF4pxy4hh7GA" target="_blank" rel="noopener" aria-label="Google マップで開く"><svg class="oimo-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 545.5"><path d="M256 80c79.336 0 144 64.664 144 144 0 22.5-9.116 48.313-21.5 76.5s-28.314 58.098-44.5 86C301.628 442.306 269 489 269 489l-13 19-13-19s-32.628-46.694-65-102.5c-16.186-27.902-32.116-57.813-44.5-86S112 246.5 112 224c0-79.336 64.664-144 144-144zm0 32c-62.04 0-112 49.96-112 112 0 12.844 6.884 37.06 18.5 63.5s27.686 55.738 43.5 83c25.155 43.364 40.74 66.3 50 80 9.26-13.7 24.845-36.636 50-80 15.815-27.262 31.884-56.56 43.5-83S368 236.844 368 224c0-62.04-49.96-112-112-112zm0 80c17.673 0 32 14.327 32 32s-14.327 32-32 32-32-14.327-32-32 14.327-32 32-32z"></path></svg></a>
+    <h2 class="oimo-access__title"><a href="https://maps.app.goo.gl/BZdXsXF4pxy4hh7GA" target="_blank" rel="noopener">アクセス – 富士中央公園 イベント広場</a></h2>
+    <p class="oimo-access__address">静岡県富士市蓼原町</p>
+    <p>路線バス「ロゼシアター」から徒歩1分</p>
+    <p class="oimo-phrase">駐車場は無料です。<wbr>公園駐車場（256台）の<wbr>ほか、<br class="oimo-br-pc">近隣の<wbr><strong>ユニプレス株式会社</strong>の<wbr>駐車場も<wbr>ご利用<wbr>いただけます。</p>
+    <!-- ユニプレスの駐車場は土日のみ。金曜に来る人が見落とさないよう枠で強調する -->
+    <div class="oimo-access__alert" role="note">
+      <span class="oimo-access__alert-icon" aria-hidden="true">!</span>
+      <p class="oimo-phrase"><strong>10月23日（金）は<wbr>ユニプレスの<wbr>駐車場を<wbr>利用できません。</strong><br>ユニプレスの<wbr>駐車場は<wbr> 24日（土）・<wbr>25日（日）のみ<wbr>ご利用いただけます。<wbr>金曜日は<wbr>公園駐車場か<wbr>路線バスを<wbr>ご利用ください。</p>
+    </div>
+    <p class="oimo-access__places">
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%AF%8C%E5%A3%AB%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92%20%E9%A7%90%E8%BB%8A%E5%A0%B4%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%AF%8C%E5%A3%AB%E5%B8%82%E8%93%BC%E5%8E%9F%E7%94%BA" target="_blank" rel="noopener"><svg class="oimo-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 545.5"><path d="M256 80c79.336 0 144 64.664 144 144 0 22.5-9.116 48.313-21.5 76.5s-28.314 58.098-44.5 86C301.628 442.306 269 489 269 489l-13 19-13-19s-32.628-46.694-65-102.5c-16.186-27.902-32.116-57.813-44.5-86S112 246.5 112 224c0-79.336 64.664-144 144-144zm0 32c-62.04 0-112 49.96-112 112 0 12.844 6.884 37.06 18.5 63.5s27.686 55.738 43.5 83c25.155 43.364 40.74 66.3 50 80 9.26-13.7 24.845-36.636 50-80 15.815-27.262 31.884-56.56 43.5-83S368 236.844 368 224c0-62.04-49.96-112-112-112zm0 80c17.673 0 32 14.327 32 32s-14.327 32-32 32-32-14.327-32-32 14.327-32 32-32z"></path></svg>公園駐車場を地図で見る</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A6%E3%83%8B%E3%83%97%E3%83%AC%E3%82%B9%E6%A0%AA%E5%BC%8F%E4%BC%9A%E7%A4%BE%20%E5%AF%8C%E5%A3%AB%E4%BA%8B%E6%A5%AD%E6%89%80%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%AF%8C%E5%A3%AB%E5%B8%82%E9%9D%92%E8%91%89%E7%94%BA" target="_blank" rel="noopener"><svg class="oimo-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 545.5"><path d="M256 80c79.336 0 144 64.664 144 144 0 22.5-9.116 48.313-21.5 76.5s-28.314 58.098-44.5 86C301.628 442.306 269 489 269 489l-13 19-13-19s-32.628-46.694-65-102.5c-16.186-27.902-32.116-57.813-44.5-86S112 246.5 112 224c0-79.336 64.664-144 144-144zm0 32c-62.04 0-112 49.96-112 112 0 12.844 6.884 37.06 18.5 63.5s27.686 55.738 43.5 83c25.155 43.364 40.74 66.3 50 80 9.26-13.7 24.845-36.636 50-80 15.815-27.262 31.884-56.56 43.5-83S368 236.844 368 224c0-62.04-49.96-112-112-112zm0 80c17.673 0 32 14.327 32 32s-14.327 32-32 32-32-14.327-32-32 14.327-32 32-32z"></path></svg>ユニプレスの駐車場を地図で見る</a>
+    </p>
+    <details class="oimo-access__note">
+      <summary>ユニプレスの駐車場で停められる場所</summary>
+      <div class="oimo-access__note-body">
+        <img src="../wp-content/uploads/2026/10/ユニプレス駐車場.jpg" alt="ユニプレス株式会社 富士事業所のまわりの航空写真。駐車できる区画が青く塗られている。" width="696" height="503" loading="lazy" decoding="async">
+        <p>青く塗られた区画が、おいもフェスでご利用いただける場所です。<br>ほかの区画は会社のご利用のため、停めないようお願いいたします。</p>
+      </div>
+    </details>
+    <div class="oimo-access__map" data-reveal>
+      <iframe src="https://maps.google.com/maps?q=%E5%AF%8C%E5%A3%AB%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92%20%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E5%BA%83%E5%A0%B4%20%E9%9D%99%E5%B2%A1%E7%9C%8C%E5%AF%8C%E5%A3%AB%E5%B8%82%E8%93%BC%E5%8E%9F%E7%94%BA&amp;z=16&amp;output=embed" class="map-iframe" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="富士中央公園 イベント広場の地図"></iframe>
+    </div>
+  </div>
+</section>
+<section class="oimo-section oimo-section--tint" id="faq">
+  <div class="oimo-section__inner">
+    <h2>よくある質問（開催当時）</h2>
+    <div class="oimo-faq">
+      <div class="oimo-faq__group" data-reveal>
+        <h3 class="oimo-faq__category">【チケット・入場について】</h3>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">入場料はいくらですか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">前売り450円、当日500円（税込）です。小学生までのお子様と、障害者手帳をお持ちの方（同伴者2名まで）は無料です。ご入場の際は、前売り・当日券ともに入場バンドをお渡しします（曜日ごとに色が異なります）。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">当日は何時から入場できますか？優先入場はありますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">開場時間は以下の通りです。
+10月23日（金）・24日（土）：10:00〜17:00
+10月25日（日）：10:00〜16:30
+前売りチケットをお持ちの方は、開場時間の15分前（9:45）から優先入場が可能です。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">前売りチケットはどこで購入できますか？支払い方法は？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text"><a href="https://ticketto.jp/tickets/oimo-fes-fujicity-2026" target="_blank" rel="noopener">チケット販売ページ</a>からご購入いただけます（このページ上部の「入場チケット」ボタンからも開けます）。お支払い方法はクレジットカードのみとなります。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">前売りチケットを購入した後、どうすればいいですか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">ご購入後、<a href="https://ticketto.jp/" target="_blank" rel="noopener">TICKETTO</a>のマイページからQRコードを表示できます。当日は会場内の入場ゲート前のテントでQRコードをご提示ください。スタッフが読み取りを行ったのち、入場バンドをお渡しします。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">当日券の販売は何時からですか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">各日の開場時間から入場口前にて先着順に販売開始いたします。現金またはPayPayでのお支払いが可能です。お支払い後、入場バンドをお渡しします。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">家族や友人の分をまとめて購入することはできますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">可能です。前売りチケットは購入時に必要枚数を選択してください。当日券の場合は、購入時にスタッフへ必要枚数をお伝えください。入場の際は、ご来場者全員に入場バンドをお渡ししますので、腕に着けたままお過ごしください。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">小学生の子どもや障害者手帳を持っている場合、チケットの購入は必要ですか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">事前のチケット購入は不要です。当日、受付にて以下をご提示・お申し出ください。 小学生までのお子様：親御様の自己申告 障害者手帳をお持ちの方：手帳をご提示（スマートフォンアプリ「ミライロID」の画面のご提示でも可。同伴者2名まで無料） その場で入場バンドをお渡しいたしますので、そのまま会場へお進みください。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">無料入場の子どもも入場バンドが必要ですか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">はい。小学生以下のお子様も、会場内では全員入場バンドの着用をお願いいたします。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">入場の際に人数制限はありますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">会場内の状況により、安全上の問題が生じると判断される場合は入場制限を行う場合がございます。混雑時は前売りチケットをお持ちの方を優先的にご案内いたします。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">再入場は可能ですか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">可能です。入場バンドを着けたままにしていただければ、ご提示いただくことで当日中はいつでも再入場いただけます。ただし、会場混雑時には入場をお待ちいただく場合もございます。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">入場バンドを紛失しました。再発行してもらえますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">紛失された入場バンドの再発行はいたしかねます。再度お買い求めください。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">複数日参加したい場合、1枚のチケットで入場できますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">いいえ。入場バンドは曜日ごとに色が異なり、その日ご来場の方にのみお渡ししています。複数日ご来場の場合は、日ごとにチケットをお買い求めください。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">前売りチケットを購入しましたが、来場日を別の日に変更できますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">はい、変更できます。チケットをご購入いただいた<a href="https://ticketto.jp/" target="_blank" rel="noopener">TICKETTO</a>のマイページから、お客様ご自身で来場日を変更いただけます。当日は、変更後の日付のQRコードを入場ゲート前のテントでご提示ください。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">購入後のキャンセルや返金は可能ですか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">お客様都合による購入後のキャンセル・返金は承っておりません。ご都合が合わなくなった場合は、TICKETTOのマイページから来場日を変更いただけます。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">イベントが中止になった場合、払い戻しはありますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">イベントが開催されなかった場合は、チケット代金を全額払い戻します。開催後にやむを得ない事情で途中中止となった場合は、中止の時点までにご提供できた内容を踏まえ、TICKETTOのマイページからのお申し込みに基づいて個別に払い戻しの可否と金額を判断します。</div>
+          </div>
+        </details>
+      </div>
+      <div class="oimo-faq__group" data-reveal>
+        <h3 class="oimo-faq__category">【会場・設備について】</h3>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">バスでのアクセスは？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">路線バス「ロゼシアター」から徒歩1分です。駐車場は混雑が予想されるため、路線バスでのご来場をおすすめします。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">駐車場はありますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">駐車場は無料です。富士中央公園の駐車場（256台）のほか、近隣のユニプレス株式会社の駐車場もご利用いただけます。<strong>ただし、ユニプレスの駐車場は10月24日（土）・25日（日）のみご利用いただけます。10月23日（金）は駐車できません。</strong>かなりの混雑が予想されますので、可能な限り路線バスでのご来場をご検討ください。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">車いすやベビーカーでの入場は可能ですか？多目的トイレはありますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">ご入場いただけます。会場は公園内の平坦な広場です。混雑が予想されますので、お手伝いが必要な場合はお近くのスタッフにお声がけください。多目的トイレは富士中央公園内にございます。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">ペットの同伴は可能ですか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">小型犬・中型犬まで同伴可能です。移動時は必ずリード着用、またはキャリーバッグ・ペット用カート等に入れてください。会場の芝生の上では、抱きかかえてのご移動をお願いいたします。お並びの際は、抱きかかえるか、キャリーバッグ・ペット用カート・スリング等に入れていただくようお願いいたします。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">喫煙は可能ですか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">会場内での喫煙は禁止です。会場の入り口そば、囲いの外のトイレ付近にJTの喫煙所ブースがございますので、喫煙の際はそちらをご利用ください。</div>
+          </div>
+        </details>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">ゴミは回収してくれますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">会場内に複数のゴミ箱を設置しております。分別にご協力のほどよろしくお願いいたします。</div>
+          </div>
+        </details>
+      </div>
+      <div class="oimo-faq__group" data-reveal>
+        <h3 class="oimo-faq__category">【お支払い・決済について】</h3>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">商品購入時、現金以外の決済方法はありますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">各ブースにより決済方法（現金のみ、またはキャッシュレス決済可など）が異なる場合がございます。PayPay決済については、配布するエリアマップをご参照ください。</div>
+          </div>
+        </details>
+      </div>
+      <div class="oimo-faq__group" data-reveal>
+        <h3 class="oimo-faq__category">【開催可否について】</h3>
+        <details class="oimo-faq__item">
+          <summary class="oimo-faq__summary">
+            <span class="oimo-faq__mark">Q.</span>
+            <span class="oimo-faq__q">雨でも開催されますか？</span>
+            <svg class="oimo-faq__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="oimo-faq__answer">
+            <span class="oimo-faq__mark">A.</span>
+            <div class="oimo-faq__text">雨天決行です。荒天の場合は中止となる場合もございます。荒天・自然災害が生じた場合は、公式サイトや公式Instagramにて随時開催の有無をお知らせいたします。</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<!-- FOOTER:START (partials/footer.html から scripts/sync-partials.mjs が生成。直接編集しない) -->
+<footer class="oimo-footer">
+  <div class="oimo-footer__inner">
+    <a class="oimo-footer__ig" href="https://www.instagram.com/oimo.fes/" target="_blank" rel="noopener" aria-label="おいもフェス Instagram">
+      <svg class="oimo-icon" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1500"><path d="M750 134.766c202.148 0 222.656 2.93 301.758 5.859 76.172 2.93 114.258 14.648 140.625 23.438 35.156 14.648 61.523 32.227 84.961 55.664 26.367 26.367 43.945 52.734 55.664 84.961 11.719 29.297 23.438 67.383 26.367 140.625 2.93 82.031 5.859 102.539 5.859 304.688s-2.93 222.656-5.859 301.758c-2.93 76.172-14.648 114.258-23.438 140.625-14.648 35.156-32.227 61.523-55.664 84.961-26.367 26.367-52.734 43.945-84.961 55.664-29.297 11.719-67.383 23.438-140.625 26.367-82.031 2.93-102.539 5.859-304.688 5.859s-222.656-2.93-301.758-5.859c-76.172-2.93-114.258-14.648-140.625-23.438-35.156-14.648-61.523-32.227-84.961-55.664-26.367-26.367-43.945-52.734-55.664-84.961-11.719-29.297-23.438-67.383-26.367-140.625-2.93-82.031-5.859-102.539-5.859-304.688s2.93-222.656 5.859-301.758c2.93-76.172 14.648-114.258 23.438-140.625 14.648-35.156 32.227-61.523 55.664-84.961 26.367-26.367 52.734-43.945 84.961-55.664 29.297-11.719 67.383-23.438 140.625-26.367 82.031-2.93 102.539-5.859 304.688-5.859M750 0c-205.078 0-228.516 2.93-307.617 5.859-82.031 2.93-137.695 14.648-181.641 32.227-49.805 20.508-93.75 46.875-134.766 87.891s-67.383 84.961-87.891 134.766c-17.578 46.875-29.297 99.609-32.227 181.641-2.93 79.102-5.859 102.539-5.859 307.617s2.93 228.516 5.859 307.617c2.93 82.031 14.648 137.695 32.227 181.641 20.508 49.805 46.875 93.75 87.891 134.766s84.961 67.383 134.766 87.891c46.875 17.578 99.609 29.297 181.641 32.227 79.102 2.93 102.539 5.859 307.617 5.859s228.516-2.93 307.617-5.859c82.031-2.93 137.695-14.648 181.641-32.227 49.805-20.508 93.75-46.875 134.766-87.891s67.383-84.961 87.891-134.766c17.578-46.875 29.297-99.609 32.227-181.641 2.93-79.102 5.859-102.539 5.859-307.617s-2.93-228.516-5.859-307.617c-2.93-82.031-14.648-137.695-32.227-181.641-20.508-49.805-46.875-93.75-87.891-134.766s-84.961-67.383-134.766-87.891c-46.875-17.578-99.609-29.297-181.641-32.227-79.102-2.93-102.539-5.859-307.617-5.859zM750 363.281c-213.867 0-386.719 172.852-386.719 386.719s172.852 386.719 386.719 386.719c213.867 0 386.719-172.852 386.719-386.719s-172.852-386.719-386.719-386.719zM750 1001.953c-137.695 0-251.953-114.258-251.953-251.953s114.258-251.953 251.953-251.953c137.695 0 251.953 114.258 251.953 251.953s-114.258 251.953-251.953 251.953zM1239.258 348.633c0 49.805-38.086 90.82-87.891 90.82s-90.82-41.016-90.82-90.82c0-49.805 41.016-87.891 90.82-87.891s87.891 38.086 87.891 87.891z"></path></svg>
+    </a>
+    <div class="oimo-footer__links">
+      <p class="oimo-footer__label">関連ページ</p>
+      <p>その他主催イベント：
+        <a href="https://ice-asian.jp">アイスフェス＆アジアン夜市 SHIZUOKA</a> ／
+        <a href="https://nabe-matsuri.jp">全国ご当地鍋まつり SHIZUOKA</a> ／
+        <a href="https://xmas-shizuoka.jp">Wonderful Christmas と ランタンナイト</a>
+      </p>
+      <p>運営会社：<a href="https://nonii.co.jp">株式会社nonii</a></p>
+      <p><a href="../privacy/">プライバシーポリシー</a></p>
+    </div>
+    <p class="oimo-footer__copy"><a href="https://nonii.co.jp/">© おいもフェス ／ 企画・運営：株式会社nonii</a></p>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+</body>
+</html>

@@ -1899,23 +1899,23 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
     <a class="oimo-header__logo" href="../" aria-label="おいもフェス ホーム">
       <img src="../wp-content/uploads/2026/09/おいもフェス_ロゴのみ.png" alt="おいもフェス" width="767" height="227" decoding="async">
     </a>
-    <!-- 会場の切り替え (トップページだけで使う)。
-         会場別の中身 (data-oimo-edition) があるページでだけ oimo-ui.js が出す。
-         出せる会場が 1 つのときは hidden のまま。切替日もここが原本。 -->
-    <div class="oimo-header__venue" data-oimo-editions data-oimo-switch="2026-10-26" hidden>
-      <button class="oimo-header__venue-btn" type="button" data-oimo-edition-menu aria-expanded="false" aria-haspopup="true">
-        <span class="oimo-header__venue-now" data-oimo-edition-now>FUJICITY</span>
+    <!-- 会場の切り替え。会場ごとのページへのリンク。
+         body に data-oimo-venue がある会場のページでだけ oimo-ui.js が出す。
+         イベントを足すときは、ここに 1 つリンクを足す (次に開催するものを上に置く)。 -->
+    <div class="oimo-header__venue" data-oimo-venues hidden>
+      <button class="oimo-header__venue-btn" type="button" data-oimo-venue-menu aria-expanded="false" aria-haspopup="true">
+        <span class="oimo-header__venue-now" data-oimo-venue-now>SHIZUOKA</span>
         <svg class="oimo-header__venue-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
       </button>
-      <div class="oimo-header__venue-list" data-oimo-edition-list hidden>
-        <button type="button" class="oimo-header__venue-opt" data-oimo-edition-tab="fujicity">
-          <span class="oimo-header__venue-opt-name">FUJICITY</span>
-          <span class="oimo-header__venue-opt-when">2026年10月23日〜25日 / 富士中央公園</span>
-        </button>
-        <button type="button" class="oimo-header__venue-opt" data-oimo-edition-tab="shizuoka">
+      <div class="oimo-header__venue-list" data-oimo-venue-list hidden>
+        <a class="oimo-header__venue-opt" href="../" data-oimo-edition-tab="shizuoka">
           <span class="oimo-header__venue-opt-name">SHIZUOKA</span>
           <span class="oimo-header__venue-opt-when">2027年2月26日〜28日 / グランシップ広場</span>
-        </button>
+        </a>
+        <a class="oimo-header__venue-opt" href="../fujicity-2026/" data-oimo-edition-tab="fujicity">
+          <span class="oimo-header__venue-opt-name">FUJICITY</span>
+          <span class="oimo-header__venue-opt-when">2026年10月 富士市 / 開催終了</span>
+        </a>
       </div>
     </div>
     <button class="oimo-header__toggle" type="button" aria-expanded="false" aria-controls="oimo-nav" aria-label="メニューを開く">
@@ -1928,7 +1928,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
       <img class="oimo-nav__logo" src="../wp-content/uploads/2026/09/おいもフェス_ロゴのみ.png" alt="" width="767" height="227" decoding="async">
       <!-- ページ内へのリンク (#…) は、トップページに出てくる順に並べる。
            出店店舗一覧 → おいもでホッ → アクセス → よくある質問 → お問い合わせ。
-           (Instagram / おいもでホッ は体験エリアの直後。Instagram はメニューに出さない)
+           (Instagram / おいもでホッ は出店者募集の直後。Instagram はメニューに出さない)
            別ページのリンク (お知らせ / 過去開催の様子) は位置を変えていない。 -->
       <ul class="oimo-nav__list">
         <li><a href="../">ホーム</a></li>
@@ -1992,7 +1992,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
           <!---->
           <!---->
         <div    class="h-column h-column-container d-flex h-col-lg-12 h-col-md-12 h-col-12 post-3603 post type-post status-publish format-standard has-post-thumbnail hentry category-10 tag-11 masonry-item style-69-outer style-local-20-m4-outer"  ><div   data-colibri-id="20-m4" class="d-flex h-flex-basis h-column__inner h-px-lg-0 h-px-md-0 h-px-0 v-inner-lg-0 v-inner-md-0 v-inner-0 style-69 style-local-20-m4 position-relative"><!----><!----> <div  class="w-100 h-y-container h-column__content h-column__v-align flex-basis-100 align-self-lg-start align-self-md-start align-self-start"><!----> <div   data-colibri-id="20-m5" class="h-row-container gutters-row-lg-0 gutters-row-md-0 gutters-row-0 gutters-row-v-lg-0 gutters-row-v-md-0 gutters-row-v-0 style-71 style-local-20-m5 position-relative"  ><!----><div class="h-row justify-content-lg-center justify-content-md-center justify-content-center align-items-lg-stretch align-items-md-stretch align-items-stretch gutters-col-lg-0 gutters-col-md-0 gutters-col-0 gutters-col-v-lg-0 gutters-col-v-md-0 gutters-col-v-0"><!----> <div   class="h-column h-column-container d-flex h-col-lg-auto h-col-md-auto h-col-auto style-72-outer style-local-20-m6-outer"  ><div  data-colibri-id="20-m6" class="d-flex h-flex-basis h-column__inner h-px-lg-3 h-px-md-3 h-px-3 v-inner-lg-3 v-inner-md-3 v-inner-3 style-72 style-local-20-m6 position-relative"><!----><!----> <div class="w-100 h-y-container h-column__content h-column__v-align flex-basis-100 align-self-lg-start align-self-md-start align-self-start"><!----> <div   data-colibri-id="20-m7" class="h-blog-title style-943 style-local-20-m7 position-relative h-element"  ><!----><div  class="h-global-transition-all"><a href="./"><h3 class="colibri-word-wrap">［23年夏開催］おいもフェス SHIZUOKAの協賛・スポンサー企業さま一覧</h3></a></div></div><div   data-colibri-id="20-m8" class="h-blog-meta style-73 style-local-20-m8 position-relative h-element"  ><!----><div name="1" class="metadata-item"><span class="metadata-prefix">by </span> <a href="../author/imofes/"><!---->imofes</a> <span class="meta-separator"></span></div><div name="2" class="metadata-item"><span class="metadata-prefix">on </span> <a href="../2023/07/02/"><!---->7月 2, 2023</a></div><!----><!----></div><div   data-colibri-id="20-m9" class="style-74 style-local-20-m9 position-relative h-element"  ><!----><div  class="colibri-post-content h-global-transition-all">
-<figure class="wp-block-image size-large"><img fetchpriority="high" width="1024" height="560" src="../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-1024x560.png" alt="" class="wp-image-5335" srcset="../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-1024x560.png 1024w, ../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-300x164.png 300w, ../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-768x420.png 768w, ../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-1536x841.png 1536w, ../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-2048x1121.png 2048w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></figure>
+<figure class="wp-block-image size-large"><img alt="" fetchpriority="high" width="1024" height="560" src="../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-1024x560.png" class="wp-image-5335" srcset="../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-1024x560.png 1024w, ../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-300x164.png 300w, ../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-768x420.png 768w, ../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-1536x841.webp 1536w, ../wp-content/uploads/2023/07/スクリーンショット-2023-07-21-0.01.12-2048x1121.webp 2048w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></figure>
 
 <p class="wp-block-paragraph"><strong>※ 順次更新しております。</strong></p>
 
@@ -2013,7 +2013,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
 <h3 class="wp-block-heading has-text-align-center has-medium-font-size"><br><strong>SHOWROOM株式会社</strong></h3>
 
 <div class="wp-block-image">
-<figure class="aligncenter size-large"><a href="https://www.showroom-live.com/event/oimofesvol2"><img width="1024" height="576" src="../wp-content/uploads/2023/07/1-1024x576.png" alt="" class="wp-image-3604" srcset="../wp-content/uploads/2023/07/1-1024x576.png 1024w, ../wp-content/uploads/2023/07/1-300x169.png 300w, ../wp-content/uploads/2023/07/1-768x432.png 768w, ../wp-content/uploads/2023/07/1-1536x864.png 1536w, ../wp-content/uploads/2023/07/1.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
+<figure class="aligncenter size-large"><a href="https://www.showroom-live.com/event/oimofesvol2"><img alt="" width="1024" height="576" src="../wp-content/uploads/2023/07/1-1024x576.png" class="wp-image-3604" srcset="../wp-content/uploads/2023/07/1-1024x576.png 1024w, ../wp-content/uploads/2023/07/1-300x169.png 300w, ../wp-content/uploads/2023/07/1-768x432.png 768w, ../wp-content/uploads/2023/07/1-1536x864.png 1536w, ../wp-content/uploads/2023/07/1.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
 </div>
 
 <p class="has-text-align-center has-small-font-size wp-block-paragraph">誰でも無料でライブ配信&amp;視聴ができるライブ配信サービスです。</p>
@@ -2023,7 +2023,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
 <h3 class="wp-block-heading has-text-align-center has-medium-font-size"><br><strong>セイリン株式会社</strong></h3>
 
 <div class="wp-block-image">
-<figure class="aligncenter size-large"><a href="https://www.seirin.jp/"><img width="1024" height="576" src="../wp-content/uploads/2023/07/2-1024x576.png" alt="" class="wp-image-3605" srcset="../wp-content/uploads/2023/07/2-1024x576.png 1024w, ../wp-content/uploads/2023/07/2-300x169.png 300w, ../wp-content/uploads/2023/07/2-768x432.png 768w, ../wp-content/uploads/2023/07/2-1536x864.png 1536w, ../wp-content/uploads/2023/07/2.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
+<figure class="aligncenter size-large"><a href="https://www.seirin.jp/"><img alt="" width="1024" height="576" src="../wp-content/uploads/2023/07/2-1024x576.png" class="wp-image-3605" srcset="../wp-content/uploads/2023/07/2-1024x576.png 1024w, ../wp-content/uploads/2023/07/2-300x169.png 300w, ../wp-content/uploads/2023/07/2-768x432.png 768w, ../wp-content/uploads/2023/07/2-1536x864.png 1536w, ../wp-content/uploads/2023/07/2.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
 </div>
 
 <p class="has-text-align-center has-small-font-size wp-block-paragraph">セイリンは、東洋医学の鍼灸で使用する鍼（はり）をつくっている会社です。<br>1978年に創業。静岡本社を拠点とし国内はもちろん海外にも約３０ケ国以上に輸出をし、各国の医療現場でセイリン鍼が使われています。</p>
@@ -2031,7 +2031,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
 <h3 class="wp-block-heading has-text-align-center has-medium-font-size"><br><strong>Oriental Mart</strong></h3>
 
 <div class="wp-block-image">
-<figure class="aligncenter size-large"><a href="https://orientalmart.base.shop/"><img width="1024" height="576" src="../wp-content/uploads/2023/07/3-1024x576.png" alt="" class="wp-image-3606" srcset="../wp-content/uploads/2023/07/3-1024x576.png 1024w, ../wp-content/uploads/2023/07/3-300x169.png 300w, ../wp-content/uploads/2023/07/3-768x432.png 768w, ../wp-content/uploads/2023/07/3-1536x864.png 1536w, ../wp-content/uploads/2023/07/3.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
+<figure class="aligncenter size-large"><a href="https://orientalmart.base.shop/"><img alt="" width="1024" height="576" src="../wp-content/uploads/2023/07/3-1024x576.png" class="wp-image-3606" srcset="../wp-content/uploads/2023/07/3-1024x576.png 1024w, ../wp-content/uploads/2023/07/3-300x169.png 300w, ../wp-content/uploads/2023/07/3-768x432.png 768w, ../wp-content/uploads/2023/07/3-1536x864.png 1536w, ../wp-content/uploads/2023/07/3.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
 </div>
 
 <p class="has-text-align-center has-small-font-size wp-block-paragraph">セイリンが運営するオンラインストアです。<br>当日は、ツボを刺激する小さな樹脂の粒が付いたシール「こりスポッと」と、<br>弊社オリジナルのお灸「台座灸ヨモニコ」を使って、気軽なツボ体験ができます。</p>
@@ -2041,7 +2041,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
 <h3 class="wp-block-heading has-text-align-center has-medium-font-size"><br><br><strong>株式会社マルヒデ岩崎製茶</strong></h3>
 
 <div class="wp-block-image">
-<figure class="aligncenter size-large"><a href="https://www.instagram.com/maruhideiwazaki/"><img width="1024" height="576" src="../wp-content/uploads/2023/07/4-1024x576.png" alt="" class="wp-image-3607" srcset="../wp-content/uploads/2023/07/4-1024x576.png 1024w, ../wp-content/uploads/2023/07/4-300x169.png 300w, ../wp-content/uploads/2023/07/4-768x432.png 768w, ../wp-content/uploads/2023/07/4-1536x864.png 1536w, ../wp-content/uploads/2023/07/4.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
+<figure class="aligncenter size-large"><a href="https://www.instagram.com/maruhideiwazaki/"><img alt="" width="1024" height="576" src="../wp-content/uploads/2023/07/4-1024x576.png" class="wp-image-3607" srcset="../wp-content/uploads/2023/07/4-1024x576.png 1024w, ../wp-content/uploads/2023/07/4-300x169.png 300w, ../wp-content/uploads/2023/07/4-768x432.png 768w, ../wp-content/uploads/2023/07/4-1536x864.png 1536w, ../wp-content/uploads/2023/07/4.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
 </div>
 
 <p class="has-text-align-center has-small-font-size wp-block-paragraph">世界緑茶コンテスト最高金賞受賞の静岡市のお茶屋「マルヒデ」です。今流行りのスタイリッシュな日本茶カフェではなく、日本一の取扱い量を誇る静岡茶市場のあるお茶問屋街の通称「茶町」で行列のできるオイシイタノシイお茶屋です。<br>夏限定の看板商品『夏旨（なつうま）』をご用意してお待ちしています。</p>
@@ -2051,7 +2051,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
 <h3 class="wp-block-heading has-text-align-center has-medium-font-size"><br><strong>株式会社PERFECT BEER</strong></h3>
 
 <div class="wp-block-image">
-<figure class="aligncenter size-large"><a href="https://www.perfectbeer.info/"><img width="1024" height="576" src="../wp-content/uploads/2023/07/5-1024x576.png" alt="" class="wp-image-3608" srcset="../wp-content/uploads/2023/07/5-1024x576.png 1024w, ../wp-content/uploads/2023/07/5-300x169.png 300w, ../wp-content/uploads/2023/07/5-768x432.png 768w, ../wp-content/uploads/2023/07/5-1536x864.png 1536w, ../wp-content/uploads/2023/07/5.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
+<figure class="aligncenter size-large"><a href="https://www.perfectbeer.info/"><img alt="" width="1024" height="576" src="../wp-content/uploads/2023/07/5-1024x576.png" class="wp-image-3608" srcset="../wp-content/uploads/2023/07/5-1024x576.png 1024w, ../wp-content/uploads/2023/07/5-300x169.png 300w, ../wp-content/uploads/2023/07/5-768x432.png 768w, ../wp-content/uploads/2023/07/5-1536x864.png 1536w, ../wp-content/uploads/2023/07/5.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
 </div>
 
 <p class="has-text-align-center has-small-font-size wp-block-paragraph">最高のビール体験を、おいもフェスで！<br></p>
@@ -2059,13 +2059,13 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
 <h3 class="wp-block-heading has-text-align-center has-medium-font-size"><br><strong>生活協同組合 パルシステム静岡</strong></h3>
 
 <div class="wp-block-image">
-<figure class="aligncenter size-large"><a href="https://palsystem-shizuoka.jp/"><img width="1024" height="576" src="../wp-content/uploads/2023/07/協賛ロゴ-4-1024x576.png" alt="" class="wp-image-5312" srcset="../wp-content/uploads/2023/07/協賛ロゴ-4-1024x576.png 1024w, ../wp-content/uploads/2023/07/協賛ロゴ-4-300x169.png 300w, ../wp-content/uploads/2023/07/協賛ロゴ-4-768x432.png 768w, ../wp-content/uploads/2023/07/協賛ロゴ-4-1536x864.png 1536w, ../wp-content/uploads/2023/07/協賛ロゴ-4.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
+<figure class="aligncenter size-large"><a href="https://palsystem-shizuoka.jp/"><img alt="" width="1024" height="576" src="../wp-content/uploads/2023/07/協賛ロゴ-4-1024x576.png" class="wp-image-5312" srcset="../wp-content/uploads/2023/07/協賛ロゴ-4-1024x576.png 1024w, ../wp-content/uploads/2023/07/協賛ロゴ-4-300x169.png 300w, ../wp-content/uploads/2023/07/協賛ロゴ-4-768x432.png 768w, ../wp-content/uploads/2023/07/協賛ロゴ-4-1536x864.png 1536w, ../wp-content/uploads/2023/07/協賛ロゴ-4.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
 </div>
 
 <h3 class="wp-block-heading has-text-align-center has-medium-font-size"><br><strong>プレミアムウォーター株式会社</strong></h3>
 
 <div class="wp-block-image">
-<figure class="aligncenter size-large"><a href="https://premium-water.net/"><img width="1024" height="576" src="../wp-content/uploads/2023/07/協賛ロゴ-3-1024x576.png" alt="" class="wp-image-5309" srcset="../wp-content/uploads/2023/07/協賛ロゴ-3-1024x576.png 1024w, ../wp-content/uploads/2023/07/協賛ロゴ-3-300x169.png 300w, ../wp-content/uploads/2023/07/協賛ロゴ-3-768x432.png 768w, ../wp-content/uploads/2023/07/協賛ロゴ-3-1536x864.png 1536w, ../wp-content/uploads/2023/07/協賛ロゴ-3.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
+<figure class="aligncenter size-large"><a href="https://premium-water.net/"><img alt="" width="1024" height="576" src="../wp-content/uploads/2023/07/協賛ロゴ-3-1024x576.png" class="wp-image-5309" srcset="../wp-content/uploads/2023/07/協賛ロゴ-3-1024x576.png 1024w, ../wp-content/uploads/2023/07/協賛ロゴ-3-300x169.png 300w, ../wp-content/uploads/2023/07/協賛ロゴ-3-768x432.png 768w, ../wp-content/uploads/2023/07/協賛ロゴ-3-1536x864.png 1536w, ../wp-content/uploads/2023/07/協賛ロゴ-3.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
 </div>
 
 <p class="has-text-align-center has-small-font-size wp-block-paragraph">PREMIUM WATERは自然本来のおいしさを味わえる天然水とおしゃれで高機能なウォーターサーバーをお届けしております。<br>特設ブースにて無料試飲会を開催中！<br>ぜひお立ち寄りくださいませ！</p>
@@ -2077,7 +2077,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
 <h3 class="wp-block-heading has-text-align-center has-medium-font-size"><br><strong>東海ステップ株式会社</strong></h3>
 
 <div class="wp-block-image">
-<figure class="aligncenter size-large"><a href="https://www.tokai-suteppu.co.jp/"><img width="1024" height="576" src="../wp-content/uploads/2023/07/8-1024x576.png" alt="" class="wp-image-3611" srcset="../wp-content/uploads/2023/07/8-1024x576.png 1024w, ../wp-content/uploads/2023/07/8-300x169.png 300w, ../wp-content/uploads/2023/07/8-768x432.png 768w, ../wp-content/uploads/2023/07/8-1536x864.png 1536w, ../wp-content/uploads/2023/07/8.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
+<figure class="aligncenter size-large"><a href="https://www.tokai-suteppu.co.jp/"><img alt="" width="1024" height="576" src="../wp-content/uploads/2023/07/8-1024x576.png" class="wp-image-3611" srcset="../wp-content/uploads/2023/07/8-1024x576.png 1024w, ../wp-content/uploads/2023/07/8-300x169.png 300w, ../wp-content/uploads/2023/07/8-768x432.png 768w, ../wp-content/uploads/2023/07/8-1536x864.png 1536w, ../wp-content/uploads/2023/07/8.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
 </div>
 
 <h3 class="wp-block-heading has-text-align-center has-medium-font-size"><br><br><strong>夢と創作のアトリエ?クレーヴ</strong></h3>
@@ -2108,7 +2108,7 @@ var colibriData = {"14-h2":{"data":{"sticky":{"className":"h-navigation_sticky a
 
 <p class="has-text-align-center wp-block-paragraph"><strong><br><br><br>株式会社山元</strong></p>
 
-<figure class="wp-block-image size-large"><a href="https://www.yamagen.co.jp"><img width="1024" height="576" src="../wp-content/uploads/2023/07/12-1024x576.png" alt="" class="wp-image-5346" srcset="../wp-content/uploads/2023/07/12-1024x576.png 1024w, ../wp-content/uploads/2023/07/12-300x169.png 300w, ../wp-content/uploads/2023/07/12-768x432.png 768w, ../wp-content/uploads/2023/07/12-1536x864.png 1536w, ../wp-content/uploads/2023/07/12.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
+<figure class="wp-block-image size-large"><a href="https://www.yamagen.co.jp"><img alt="" width="1024" height="576" src="../wp-content/uploads/2023/07/12-1024x576.png" class="wp-image-5346" srcset="../wp-content/uploads/2023/07/12-1024x576.png 1024w, ../wp-content/uploads/2023/07/12-300x169.png 300w, ../wp-content/uploads/2023/07/12-768x432.png 768w, ../wp-content/uploads/2023/07/12-1536x864.png 1536w, ../wp-content/uploads/2023/07/12.png 1920w" sizes="(max-width: 1024px) 100vw, 1024px" loading="lazy" decoding="async" /></a></figure>
 
 <p class="has-text-align-center has-small-font-size wp-block-paragraph">　弊社は、レンタル事業として豊富なアイテム数とストック量を保有し、あらゆる催事イベント会場づくりを得意とし、また、販売事業として、店舗設計からオリジナル什器の製作までクライアントのご要望をもとに価値ある商空間を提案刺せていただいております。</p>
 
