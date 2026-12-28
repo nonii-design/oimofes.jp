@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  var GA_ID = '';
+  var GA_ID = 'G-DJNPYFPS9P';
 
   if (!/^G-[A-Z0-9]+$/.test(GA_ID)) return;
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname)) return;
